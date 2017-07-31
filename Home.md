@@ -1,5 +1,5 @@
-##Revisão dos APPOS
-###METODOLOGIA:
+## Revisão dos APPOS
+### Metodologia:
 1) CONTAR QUANTOS @APP NO ROLE
 2) CONTAR QUANTOS @NPRED NO ROLE
 3) CONTAR QUANTOS APPOS NO UD
@@ -10,30 +10,30 @@
 	2) CHECAR CONJ - COORDENAÇÕES ERRADAS 
 	
 ****************************
-###RELATÓRIO
-2.conllu
+### RELATÓRIO
+Arquivo 2.conllu
 --> 21 @APP (PALAVRAS)
 --> 25 NPRED (PALAVRAS)
 --> 58 APPOS (UD) 
 --> 2 (ud e palavras erraram)
 --> 5 NPRED (ud não considerou)
 
-3.conllu
+Arquivo 3.conllu
 --> 2 @APP (PALAVRAS)
 --> 8 NPRED (PALAVRAS)
 --> 12 APPOS (UD)
 
-4.conllu
+Arquivo 4.conllu
 --> 4 @APP (PALAVRAS)
 --> 12 NPRED (PALAVRAS)
 --> 24 APPOS (UD)
 
-5.conllu
+Arquivo 5.conllu
 --> 3 @APP (PALAVRAS)
 --> 2 NPRED (PALAVRAS)
 --> 6 APPOS (UD)
 
-6.conllu
+Arquivo 6.conllu
 --> 19 @APP (PALAVRAS)
 --> 11 NPRED (PALAVRAS)
 --> 30 APPOS (UD)
