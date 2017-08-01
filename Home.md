@@ -43,6 +43,29 @@
 * **[&vinculo-fam-inv]**: has-vinc-fam
 
 *************
+### Dúvidas
+1) Que relação temos entre "Nilo Coelho" e "governo"?    
+19	de	de	ADP	_	_	21	case	_	_    
+20	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	21	det	_	_    
+21	governo	governo	NOUN	_	Gender=Masc|Number=Sing	18	nmod	_	_    
+22	Nilo	Nilo	PROPN	_	Gender=Masc|Number=Sing	21	appos	_	_                                           
+23	Coelho	Coelho	PROPN	_	Number=Sing	22	flat:name	_	_    
+
+2) Podemos ter relação role com outro role? Ou seja, entre "ex-governador" e "presidente"    
+40	presidente	presidente	NOUN	_	Gender=Masc|Number=Sing	37	nmod	_	_    
+41	nacional	nacional	ADJ	_	Gender=Masc|Number=Sing	40	amod	_	_    
+42-43	do	_	_	_	_	_	_	_	SpacesAfter=\n    
+42	de	de	ADP	_	_	44	case	_	_    
+43	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	44	det	_	_    
+44	partido	partido	NOUN	_	Gender=Masc|Number=Sing	40	nmod	_	SpaceAfter=No     
+45	,	,	PUNCT	_	_	47	punct	_	_    
+46	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	47	det	_	_    
+47	ex-governador	ex-governador	NOUN	_	Gender=Masc|Number=Sing	40	appos	_	    
+48	paulista	paulista	ADJ	_	Gender=Masc|Number=Sing	47	amod	_	_    
+49	Orestes	Orestes	PROPN	_	Gender=Masc|Number=Sing	47	appos	_	&role-inv    
+50	Quércia	Quércia	PROPN	_	Number=Sing	49	flat:name	_	SpaceAfter=No    
+51	.	.	PUNCT	_	_	1	punct	_	_    
+*************
 ### Relatório
 * Arquivo 2.conllu
 --> 21 @APP (PALAVRAS)
