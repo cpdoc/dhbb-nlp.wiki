@@ -10,6 +10,13 @@
 	2) checar CONJ - coordenação errada 
 	
 ****************************
+### O que consideramos aposto
+* _Aposto explicativo_: explica ou esclarece o substantivo referido. Aparece isolado na frase por vírgulas, travessões, dois pontos ou parênteses. 
+* _Aposto especificativo_: especifica um substantivo de uso genérico. Geralmente é um nome próprio de pessoa ou lugar e não vem isolado por vírgulas ("dei um pulo no _Rio Amazonas_"). 
+* * O PALAVRAS pode colocar a marca do aposto em uma preposição --> está OK. Neste caso, mantemos na preposição.
+* * O CONLLU em geral vai para as palavras cheias --> também está OK.
+
+****************************
 ### Relações (dhbb-nlp/appos)
 * **[&ident]**: correferência 
 	 - ...do Partido Social Democrático (*PSD) 
