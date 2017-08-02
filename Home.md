@@ -41,6 +41,8 @@
 * **[&vinculo-fam]**: is-a-vinc-fam
 	 - ...Nilo Augusto ..., *filho de Gercino Coelho e de Eunice Coelho.
 * **[&vinculo-fam-inv]**: has-vinc-fam
+* **[&attrib]**: is-an-attribute
+	 - ...João Abdalla e Amélia Abdalla, *de origem árabe
 
 *************
 ### Dúvidas
