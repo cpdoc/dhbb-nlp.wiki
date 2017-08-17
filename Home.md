@@ -29,8 +29,9 @@
 	 - ...ao lado do presidente *Washington Luis
 * **[&loc]**: local
 	 - ...no porto de Alcântara, em *Lisboa
-* **[&date]**: data
+* **[&date]**: is-a-date
 	 - ...promulgação da Nova Carta (*18/9/1946)
+* **[&date-inv]**: has-date
 * **[&part]**: is-a-part
 * **[&part-inv]**: has-part
 	 - ...em Porto Seguro (*BA)
