@@ -53,7 +53,7 @@
 22	Nilo	Nilo	PROPN	_	Gender=Masc|Number=Sing	21	appos	_	_                                           
 23	Coelho	Coelho	PROPN	_	Number=Sing	22	flat:name	_	_    
 
-2) Podemos ter relação role com outro role? Ou seja, entre "ex-governador" e "presidente"    
+2) Podemos ter relação role com outro role? Ou seja, entre "ex-governador" e "presidente"?    
 40	presidente	presidente	NOUN	_	Gender=Masc|Number=Sing	37	nmod	_	_    
 41	nacional	nacional	ADJ	_	Gender=Masc|Number=Sing	40	amod	_	_    
 42-43	do	_	_	_	_	_	_	_	SpacesAfter=\n    
@@ -67,6 +67,15 @@
 49	Orestes	Orestes	PROPN	_	Gender=Masc|Number=Sing	47	appos	_	&role-inv    
 50	Quércia	Quércia	PROPN	_	Number=Sing	49	flat:name	_	SpaceAfter=No    
 51	.	.	PUNCT	_	_	1	punct	_	_    
+
+Entre "deputado" e "presidente"?    
+24	cujo	cujo	DET	_	Gender=Masc|Number=Sing|PronType=Rel	25	det	_	_    
+25	presidente	presidente	NOUN	_	Gender=Masc|Number=Sing	34	nsubj	_	SpaceAfter=No    
+26	,	,	PUNCT	_	_	27	punct	_	_    
+27	deputado	deputado	NOUN	_	Gender=Masc|Number=Sing	25	appos	_	&role-inv    
+28	Amir	Amir	PROPN	_	Gender=Masc|Number=Sing	27	appos	_	&role-inv    
+29	Lando	Lando	PROPN	_	Number=Sing	28	flat:name	_	_    
+
 *************
 ### Relatório
 * Arquivo 2.conllu
