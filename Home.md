@@ -132,3 +132,38 @@ Entre "deputado" e "presidente"?
 --> 11 @APP (PALAVRAS)
 --> 9 NPRED (PALAVRAS)
 --> 15 APPOS (UD)
+
+* Arquivo 12.conllu
+--> 3 @APP (PALAVRAS)
+--> 4 NPRED (PALAVRAS)
+--> 9 APPOS (UD)
+
+* Arquivo 13.conllu
+--> 8 @APP (PALAVRAS)
+--> 5 NPRED (PALAVRAS)
+--> 13 APPOS (UD)
+
+* Arquivo 14.conllu
+--> 5 @APP (PALAVRAS)
+--> 7 NPRED (PALAVRAS)
+--> 15 APPOS (UD)
+
+* Arquivo 15.conllu
+--> 4 @APP (PALAVRAS)
+--> 34 NPRED (PALAVRAS)
+--> 42 APPOS (UD)
+
+* Arquivo 16.conllu
+--> 7 @APP (PALAVRAS)
+--> 7 NPRED (PALAVRAS)
+--> 12 APPOS (UD)
+
+* Arquivo 17.conllu
+--> 4 @APP (PALAVRAS)
+--> 6 NPRED (PALAVRAS)
+--> 13 APPOS (UD)
+
+* Arquivo 18.conllu
+--> 16 @APP (PALAVRAS)
+--> 10 NPRED (PALAVRAS)
+--> 38 APPOS (UD)
