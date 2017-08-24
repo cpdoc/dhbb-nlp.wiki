@@ -45,6 +45,8 @@ $ awk '$0 ~ /^[0-9]+/ && $8 ~ /appos/ {split($10,a,"|"); print a[1]}' {1..20}.co
  124 &role-inv
 ```
 
+
+```
 #+name:teste
 |   1 | &vinculo-pers    |
 |   2 | &date-inv        |
@@ -67,3 +69,4 @@ $ awk '$0 ~ /^[0-9]+/ && $8 ~ /appos/ {split($10,a,"|"); print a[1]}' {1..20}.co
 
 #+RESULTS:
 : 423
+```
