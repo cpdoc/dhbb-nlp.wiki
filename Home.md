@@ -46,6 +46,7 @@
 * **[&attrib]**: is-an-attribute
 	 - ...João Abdalla e Amélia Abdalla, *de origem árabe
 * **[&attrib-inv]**: has-an-attribute
+ 	 - ...outro momento histórico, a *visita do presidente João Batista Figueiredo
 
 *************
 ### Dúvidas
