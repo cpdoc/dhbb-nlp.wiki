@@ -1,8 +1,29 @@
 ## Tentando entender: quando usar?
 + Várias discussões:   
 https://github.com/cpdoc/dhbb-nlp/issues/7  
+https://github.com/cpdoc/dhbb-nlp/issues/13
 https://github.com/cpdoc/dhbb-nlp/files/1206010/Nomes.Proprios.e.a.utilizacao.de.FLAT.docx
+***
+Sugestão da Claudia:
 
+O que está nas listas abaixo será FLAT com a indicação NE no misc:
+    https://github.com/cpdoc/dhbb/blob/master/dic/evento.txt
+    https://github.com/cpdoc/dhbb/blob/master/dic/palavras-prop.txt
+    https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-individuo.txt
+    além de lugares.
+
+E esses serão COMPOUND (cargos):
+    https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-papel.txt
+
+Dúvida (surgiu por conta das coordenações entre NE), mas parece ser COMPOUND:
+    https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt
+
+Formulação política é mais complicado, mas acho mais prudente por enquanto deixarmos como Compound (com a indicação NE)
+    https://github.com/cpdoc/dhbb/blob/master/dic/formulacao-politica.txt
+
+E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se estiverem de acordo, é preciso indicar o NE nos casos que já foram corrigidos.
+
+***
 ### Flat (nomes próprios):
 >1) Minas Gerais
 >2) Contribuição Provisória sobre Movimentação Financeira 
