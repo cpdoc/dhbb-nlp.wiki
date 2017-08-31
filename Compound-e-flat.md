@@ -45,7 +45,8 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >8) Assembléia Nacional Constituinte --> ?
 >9) Câmara dos Deputados  --> ?
 >10) Ministério da Saúde  --> ?
->10) Ato Institucional nº 5  --> ?
+>11) Ato Institucional nº 5  --> ?
+>12) regime militar  --> ?
 
 ### Compound + Flat: ou só Compound?
 >1) Comissão de [Fiscalização Financeira e Tomada de Contas]
