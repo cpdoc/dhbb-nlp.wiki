@@ -15,7 +15,7 @@ O que está nas listas abaixo será FLAT com a indicação NE no misc:
 E esses serão COMPOUND (cargos):  
 >https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-papel.txt  
 
-Dúvida (surgiu por conta das coordenações entre NE): Compound? 
+Dúvida (surgiu por conta das coordenações entre NE): Compound? --> ??
 >https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt  
 
 Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE) --> ?? 
