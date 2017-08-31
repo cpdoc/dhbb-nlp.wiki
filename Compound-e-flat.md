@@ -7,23 +7,23 @@ https://github.com/cpdoc/dhbb-nlp/files/1206010/Nomes.Proprios.e.a.utilizacao.de
 Com a sugestão da Claudia:
 
 O que está nas listas abaixo será FLAT com a indicação NE no misc:  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/evento.txt  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/palavras-prop.txt  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-individuo.txt  
-    >além de lugares.  
+>https://github.com/cpdoc/dhbb/blob/master/dic/evento.txt  
+>https://github.com/cpdoc/dhbb/blob/master/dic/palavras-prop.txt  
+>https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-individuo.txt  
+>além de lugares.  
 
 E esses serão COMPOUND (cargos):  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-papel.txt  
+>https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-papel.txt  
 
 Dúvida (surgiu por conta das coordenações entre NE), mas parece ser COMPOUND:  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt  
+>https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt  
 
 Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE)  
-    >https://github.com/cpdoc/dhbb/blob/master/dic/formulacao-politica.txt  
-`    >5	Ato	ato	PROPN	_	Gender=Masc|Number=Sing	2	nmod	_	&NE`
-    `>6	Institucional	Institucional	ADJ	_	Number=Sing	5	compound	_	_`
-    `>7	nº	nº	NOUN	_	Gender=Masc|Number=Sing	5	compound	_	_`
-    `>8	5	5	NUM	_	NumType=Card	5	compound	_	_`
+>https://github.com/cpdoc/dhbb/blob/master/dic/formulacao-politica.txt  
+`5	Ato	ato	PROPN	_	Gender=Masc|Number=Sing	2	nmod	_	&NE`  
+`6	Institucional	Institucional	ADJ	_	Number=Sing	5	compound	_	_`  
+`7	nº	nº	NOUN	_	Gender=Masc|Number=Sing	5	compound	_	_`  
+`8	5	5	NUM	_	NumType=Card	5	compound	_	_`  
  
 E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se estiverem de acordo, é preciso indicar o NE nos casos que já foram corrigidos.  
 
