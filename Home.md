@@ -7,7 +7,10 @@
 5) Checar cada um dos outros APPOS no UD e incluir a relação, quando pertinente
 6) Ler as sentenças mais uma vez:
 	1) checar FLAT:NAME - segmentação errada
-	2) checar CONJ - coordenação errada 
+	2) checar COMPOUND - conforme o que decidimos para esta atribuição https://github.com/cpdoc/dhbb-nlp/wiki/Compound-e-flat 
+	3) checar CONJ - coordenação errada 
+	4) checar segmentações erradas - conforme os issues já discutidos 
+7) Testar no UDPipe: http://lindat.mff.cuni.cz/services/udpipe/
 	
 ****************************
 ### O que consideramos aposto
