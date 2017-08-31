@@ -28,11 +28,14 @@ Formulação política é mais complicado, mas por enquanto deixamos como Compou
 E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se estiverem de acordo, é preciso indicar o NE nos casos que já foram corrigidos.  
 
 ***
-### Flat (nomes próprios):
+### Flat (nomes próprios, eventos):
 >1) Minas Gerais
 >2) Getúlio Vargas
 >3) Príncipe Rainer
 >4) Sargento Nelson
+>5) Golpe de 64
+>6) Revolta de Aragarças
+>7) I Congresso Nacional dos Empresários dos Transportes Rodoviários de Passageiros
 
 ### Compound:
 >1) deputado federal
