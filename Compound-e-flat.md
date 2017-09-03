@@ -18,7 +18,7 @@ E esses serão COMPOUND (cargos):
 Dúvida (surgiu por conta das coordenações entre NE): Seriam estes Compound? 
 >https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt  
 
-Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE)  
+Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE)  --> SERIA ASSIM?
 >https://github.com/cpdoc/dhbb/blob/master/dic/formulacao-politica.txt  
 `5	Ato	ato	PROPN	_	Gender=Masc|Number=Sing	2	nmod	_	&NE`  
 `6	Institucional	Institucional	ADJ	_	Number=Sing	5	compound	_	_`  
@@ -37,13 +37,13 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >6) Revolta de Aragarças
 >7) I Congresso Nacional dos Empresários dos Transportes Rodoviários de Passageiros
 
-### Compound:
+### Compound: SE FOR ASSIM, TEMOS QUE REVER TODOS OS VERBETES EDITADOS.
 >1) deputado federal
 >2) presidente da República
 >3) secretário estadual
->4) Contribuição Provisória sobre Movimentação Financeira --> MESMO TENDO UMA IDENT?
->5) Partido da Mobilização Nacional --> ?
->6) Universidade Federal de Juiz de Fora --> ?
+>4) Contribuição Provisória sobre Movimentação Financeira --> É COMPOUND MESMO TENDO UMA IDENT?
+>5) Partido da Mobilização Nacional --> MESMA COISA. ELES TÊM IDENT, SÃO MESMO COMPOUND? 
+>6) Universidade Federal de Juiz de Fora --> MESMA COISA
 >7) Poder Judiciário --> ? 
 >8) Assembléia Nacional Constituinte --> ?
 >9) Câmara dos Deputados  --> ?
