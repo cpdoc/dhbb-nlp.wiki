@@ -15,10 +15,10 @@ O que está nas listas abaixo será FLAT com a indicação NE no misc:
 E esses serão COMPOUND (cargos):  
 >https://github.com/cpdoc/dhbb/blob/master/dic/pessoa-papel.txt  
 
-Dúvida (surgiu por conta das coordenações entre NE): Compound? --> ??
+Dúvida (surgiu por conta das coordenações entre NE): Seriam estes Compound? 
 >https://github.com/cpdoc/dhbb/blob/master/dic/organizacao.txt  
 
-Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE) --> ?? 
+Formulação política é mais complicado, mas por enquanto deixamos como Compound (com a indicação NE)  
 >https://github.com/cpdoc/dhbb/blob/master/dic/formulacao-politica.txt  
 `5	Ato	ato	PROPN	_	Gender=Masc|Number=Sing	2	nmod	_	&NE`  
 `6	Institucional	Institucional	ADJ	_	Number=Sing	5	compound	_	_`  
@@ -41,7 +41,7 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >1) deputado federal
 >2) presidente da República
 >3) secretário estadual
->4) Contribuição Provisória sobre Movimentação Financeira --> ?
+>4) Contribuição Provisória sobre Movimentação Financeira --> MESMO TENDO UMA IDENT?
 >5) Partido da Mobilização Nacional --> ?
 >6) Universidade Federal de Juiz de Fora --> ?
 >7) Poder Judiciário --> ? 
