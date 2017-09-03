@@ -37,7 +37,7 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >6) Revolta de Aragarças
 >7) I Congresso Nacional dos Empresários dos Transportes Rodoviários de Passageiros
 
-### Compound: SE FOR ASSIM, TEMOS QUE REVER TODOS OS VERBETES EDITADOS.
+### Compound: SE FOR ASSIM, TEMOS QUE REVER TODOS OS VERBETES EDITADOS. MAS NÃO ACREDITO QUE TODAS AS ORGANIZAÇÕES SEJAM COMPOUND (Por exemplo, Força Expedicionária Brasileira acho que é flat).
 >1) deputado federal
 >2) presidente da República
 >3) secretário estadual
@@ -50,6 +50,7 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >10) Ministério da Saúde  --> ?
 >11) Ato Institucional nº 5  --> ?
 >12) regime militar  --> ?
+>13) Força Expedicionária Brasileira  --> ?
 
 ### Compound + Flat: ou só Compound?
 >1) Comissão de [Fiscalização Financeira e Tomada de Contas]
