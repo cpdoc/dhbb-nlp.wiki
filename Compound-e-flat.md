@@ -58,7 +58,7 @@ No caso de organização que é também constituído por um flat, tal como "Univ
 14	.	.	PUNCT	_	_	9	punct	_	SpaceAfter=No
 ```
 
->> Não vamos sinalizar com NE no campo MISC 
+Não vamos sinalizar com NE no campo MISC 
 
 ***********************************************************************
 DISCUSSÃO ANTIGA:
