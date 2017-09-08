@@ -10,7 +10,8 @@
 	2) checar COMPOUND - conforme o que decidimos para esta atribuição https://github.com/cpdoc/dhbb-nlp/wiki/Compound-e-flat 
 	3) checar CONJ - coordenação errada 
 	4) checar segmentações erradas - conforme os issues já discutidos https://github.com/cpdoc/dhbb-nlp/issues/10 
-7) Testar no UDPipe: http://lindat.mff.cuni.cz/services/udpipe/
+7) Testar no Validator: http://wnpt.brlcloud.com/validator/form
+   e UDPipe: http://lindat.mff.cuni.cz/services/udpipe/
 	
 ****************************
 ### O que consideramos aposto
