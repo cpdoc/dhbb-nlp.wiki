@@ -3,7 +3,65 @@
 https://github.com/cpdoc/dhbb-nlp/issues/7  
 https://github.com/cpdoc/dhbb-nlp/issues/13  
 https://github.com/cpdoc/dhbb-nlp/files/1206010/Nomes.Proprios.e.a.utilizacao.de.FLAT.docx  
-***
+
+***********************************************************************
+### Discussões e decisões tomadas no dia 8 de setembro de 2017.
+
+### O que consideramos Flat: 
+> Nomes de pessoas  
+> Nomes de eventos  
+> Nomes de empresas  
+> Nomes de lugares  
+
+### O que consideramos Compound:  
+> Organizações (partidos, associações, comissões, fundações, universidades)  
+> Cargos   
+> Formulações políticas (atos, leis)   
+
+### Exemplo de análise:  
+
+```
+# text = As Comissões de Fiscalização Financeira e Comércio Exterior declararam não existir inconveniente.
+1	As	o	DET	_	Definite=Def|Gender=Fem|Number=Plur|PronType=Art	2	det	_	_
+2	Comissões	comissões	PROPN	_	Gender=Fem|Number=Plur	4	compound	_	_
+3	de	de	ADP	_	_	4	case	_	_
+4	Fiscalização	Fiscalização	PROPN	_	Number=Sing	9	nsubj	_	_
+5	Financeira	financeira	PROPN	_	Number=Sing	4	compound	_	_
+6	e	e	CCONJ	_	_	7	cc	_	_
+7	Comércio	Comércio	PROPN	_	Number=Sing	4	conj	_	_
+8	Exterior	exterior	PROPN	_	Gender=Fem|Number=Sing	7	compound	_	_
+9	declararam	declarar	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+10	não	não	ADV	_	Polarity=Neg	11	advmod	_	_
+11	existir	existir	VERB	_	VerbForm=Inf	9	xcomp	_	_
+12	inconveniente	inconveniente	NOUN	_	Gender=Masc|Number=Sing	11	obj	_	SpaceAfter=No
+13	.	.	PUNCT	_	_	9	punct	_	SpaceAfter=No
+```
+
+No caso de organização que é também constituído por um flat, tal como "Universidade Federal do Rio de Janeiro"  
+```
+# text = A Universidade Federal do Rio de Janeiro fechou hoje à tarde.
+1	A	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	2	det	_	_
+2	Universidade	Universidade	PROPN	_	Gender=Fem|Number=Sing	9	nsubj	_	_
+3	Federal	Federal	PROPN	_	Number=Sing	2	compound	_	_
+4-5	do	_	_	_	_	_	_	_	_
+4	de	de	ADP	_	_	6	case	_	_
+5	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	6	det	_	_
+6	Rio	Rio	PROPN	_	Gender=Masc|Number=Sing	2	compound	_	_
+7	de	de	ADP	_	_	8	case	_	_
+8	Janeiro	Janeiro	PROPN	_	Number=Sing	6	flat:name	_	_
+9	fechou	fechar	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+10	hoje	hoje	ADV	_	_	9	advmod	_	_
+11-12	à	_	_	_	_	_	_	_	_
+11	a	a	ADP	_	_	13	case	_	_
+12	a	o	DET	_	Definite=Def|Gender=Fem|Number=Sing|PronType=Art	13	det	_	_
+13	tarde	tarde	NOUN	_	Gender=Fem|Number=Sing	9	obl	_	SpaceAfter=No
+14	.	.	PUNCT	_	_	9	punct	_	SpaceAfter=No
+```
+
+
+***********************************************************************
+DISCUSSÃO ANTIGA:
+
 **Com a sugestão da Claudia:**
 
 O que está nas listas abaixo será FLAT com a indicação NE no misc:  
@@ -37,25 +95,22 @@ E, em todos os casos, no campo MISC, adicionamos NE no head da expressão. Se es
 >6) Revolta de Aragarças
 >7) I Congresso Nacional dos Empresários dos Transportes Rodoviários de Passageiros
 
-### Compound: SE FOR ASSIM, TEMOS QUE REVER TODOS OS VERBETES EDITADOS. MAS NÃO ACREDITO QUE TODAS AS ORGANIZAÇÕES SEJAM COMPOUND (Por exemplo, Força Expedicionária Brasileira acho que é flat).
+### Compound:  
 >1) deputado federal
 >2) presidente da República
 >3) secretário estadual
->4) Contribuição Provisória sobre Movimentação Financeira --> É COMPOUND MESMO TENDO UMA IDENT?
->5) Partido da Mobilização Nacional --> MESMA COISA. ELES TÊM IDENT, SÃO MESMO COMPOUND? 
->6) Universidade Federal de Juiz de Fora --> MESMA COISA
->7) Poder Judiciário --> ? 
->8) Assembléia Nacional Constituinte --> ?
->9) Câmara dos Deputados  --> ?
->10) Ministério da Saúde  --> ?
->11) Ato Institucional nº 5  --> ?
->12) regime militar  --> ?
->13) Força Expedicionária Brasileira  --> ?
+>4) Contribuição Provisória sobre Movimentação Financeira  
+>5) Partido da Mobilização Nacional  
+>6) Comissões de [Fiscalização Financeira] e [Comércio Exterior]
+>7) Poder Judiciário  
+>8) Assembléia Nacional Constituinte  
+>9) Câmara dos Deputados   
+>10) Ministério da Saúde   
+>11) Ato Institucional nº 5   
+>12) Força Expedicionária Brasileira   
 
-### Compound + Flat: ou só Compound?
->1) Comissão de [Fiscalização Financeira e Tomada de Contas]
->2) Comissões de [Fiscalização Financeira] e [Comércio Exterior]
->3) Associação dos [Profissionais de Imprensa]
->4) Associação dos [Policiais Militares e Bombeiros Militares]
->5) Fundação Municipal de [Apoio à Educação e Assistência à Infância e Adolescência de São Gonçalo]
+### Compound + Flat: 
+>1) Universidade Federal de Juiz de Fora 
+
+
 
