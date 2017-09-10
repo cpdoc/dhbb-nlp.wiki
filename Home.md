@@ -51,7 +51,8 @@
 	 - ...João Abdalla e Amélia Abdalla, *de origem árabe
 * **[&attrib-inv]**: has-an-attribute
  	 - ...outro momento histórico, a *visita do presidente João Batista Figueiredo
-
+* **[&govern]**: is-a-govern
+	 - ...no governo *Vargas
 *************
 ### Dúvidas
 1) Que relação temos entre "Nilo Coelho" e "governo"?    
