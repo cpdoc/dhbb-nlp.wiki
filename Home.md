@@ -3,9 +3,9 @@
 1) Contar quantos @APP no Role
 2) Contar quantos @NPRED no Role
 3) Contar quantos APPOS no UD
-4) Passar por todos os @APP E @NPRED que estão no Role, checar os mesmos trechos que estão no UD, e incluir as relações
-5) Checar cada um dos outros APPOS no UD e incluir a relação, quando pertinente
-6) Ler as sentenças mais uma vez:
+  4) NÃO MAIS [Passar por todos os @APP E @NPRED que estão no Role, checar os mesmos trechos que estão no UD, e incluir as relações] 
+  5) NÃO MAIS [Checar cada um dos outros APPOS no UD e incluir a relação, quando pertinente]
+6) Ler TODAS as sentenças:
 	1) checar FLAT:NAME - segmentação errada
 	2) checar COMPOUND - conforme o que decidimos para esta atribuição https://github.com/cpdoc/dhbb-nlp/wiki/Compound-e-flat 
 	3) checar CONJ - coordenação errada 
@@ -17,8 +17,8 @@
 ### O que consideramos aposto
 * _Aposto explicativo_: explica ou esclarece o substantivo referido. Aparece isolado na frase por vírgulas, travessões, dois pontos ou parênteses. 
 * _Aposto especificativo_: especifica um substantivo de uso genérico. Geralmente é um nome próprio de pessoa ou lugar e não vem isolado por vírgulas ("dei um pulo no _Rio Amazonas_"). 
-* * O PALAVRAS pode colocar a marca do aposto em uma preposição --> está OK. Neste caso, mantemos na preposição.
-* * O CONLLU em geral vai para as palavras cheias --> também está OK.
+* * O PALAVRAS pode colocar a marca do aposto em uma preposição .
+* * O CONLLU em geral vai para as palavras cheias --> OK.
 
 ****************************
 ### Relações (dhbb-nlp/appos)
