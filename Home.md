@@ -51,15 +51,14 @@
 	 - ...João Abdalla e Amélia Abdalla, *de origem árabe
 * **[&attrib-inv]**: has-an-attribute
  	 - ...outro momento histórico, a *visita do presidente João Batista Figueiredo
-* **[&govern]**: is-a-govern
-	 - ...no governo *Vargas
 *************
 ### Dúvidas
-1) Que relação temos entre "Nilo Coelho" e "governo"?    
+1) Que relação temos entre "Nilo Coelho" e "governo"?  --> decidimos que "governo Nilo Coelho" é uma única entidade, tipo ORG.
+  
 19	de	de	ADP	_	_	21	case	_	_    
 20	o	o	DET	_	Definite=Def|Gender=Masc|Number=Sing|PronType=Art	21	det	_	_    
 21	governo	governo	NOUN	_	Gender=Masc|Number=Sing	18	nmod	_	_    
-22	Nilo	Nilo	PROPN	_	Gender=Masc|Number=Sing	21	appos	_	_                                           
+22	Nilo	Nilo	PROPN	_	Gender=Masc|Number=Sing	21	compound	_	_                                           
 23	Coelho	Coelho	PROPN	_	Number=Sing	22	flat:name	_	_    
 
 
