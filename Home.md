@@ -21,7 +21,9 @@
 * * O CONLLU em geral vai para as palavras cheias --> OK.
 
 ****************************
-### Relações (dhbb-nlp/appos) - note que nem todas as relações definidas encontram-se no appos
+### Relações (dhbb-nlp/appos)
+(notar que nem todas as relações definidas encontram-se no appos)
+
 * **[&ident]**: correferência 
 	 - ...do Partido Social Democrático (*PSD) 
 * **[&role]**:  is-a-role
