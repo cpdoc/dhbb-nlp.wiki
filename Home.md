@@ -1,63 +1,35 @@
-#+Title: DHBB 
+# DHBB 
 
-* processing the dhbb/text files
+## Processing the dhbb/text files
 
 O comando abaixo identifica arquivos com BOM. Para os arquivos
 listados, vc pode confirmar o encoding 'UTF-8 Unicode (with BOM) text'
 com o comando =file= e remover com o comando =dos2unix=.
 
-#+BEGIN_SRC sh
+```bash
 egrep -c "^---$" *.text | awk -F : '$2 == 1 { print }'
-#+END_SRC
+```
 
 https://stackoverflow.com/questions/1068650/using-awk-to-remove-the-byte-order-mark
 
-#+BEGIN_SRC bash
+```bash
 for f in $(find ../raw -size 0); do BN=$(basename $f .raw); awk 'NR==1{sub(/^\xef\xbb\xbf/,"")}1' $BN.text > $BN.new; done
-#+END_SRC
+```
 
 Para separar metadados:
 
-#+BEGIN_SRC sh
+```sh
   for f in *.text; do
       awk 'BEGIN { text=0; } text<=1 {print} /^---$/ { text = text + 1; }' $f > $(basename $f .text).meta ;
   done
-#+END_SRC
+```
 
-* raw directory
+## Raw directory
 
 Executar o `make`, o arquivo `Makefile` controla o processo chamando o
 `extract.awk`. 
 
-* sentenças
 
-Na pasta =sents/= executar o comando =make= após estar em virtual
-environment do python que tenha a biblioteca NLTK instalada.
-
-Para cada arquivo em =raw/= temos um arquivo =.sent-= e um arquivo
-=.diff= se ferramentas de segmentação discordarem na segmentação de
-sentenças do respectivo arquivo raw.
-
-Os arquivos `.sent` contém spans indicadores de inicio de fim de
-sentenças, dois números por linha, indicando o segmento:
-=[start,end)=. Os char-based spans são referentes a uma determinada
-versão do `.raw`. Se o arquivo `.raw` é alterado, os respectivos
-`.sent` ficam inválidos. Também ficam nesta pasta arquivos `.diff` que
-contem além do span, uma lista de inicias indicando as ferramentas que
-produziram os respectivos span.
-
-** freeling (deprecated)
-
-Para gerar os arquivos, rode nesta pasta o comando abaixo após 
-iniciar o servidor freeling (vide abaixo).
-
-1) open Freeling server on another terminal:
-
-$ cd etc
-$ analyze -f ./pt.cfg --output json --noflush --server --port 8000
-
-(note: no arquivo pt.cfg em etc, temos referencias aos arquivos
-splitter.dat e tokenizer.dat)
 
 
 * UDP directory
