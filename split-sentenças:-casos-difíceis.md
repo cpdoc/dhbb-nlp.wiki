@@ -29,9 +29,9 @@ opcao 3 (meio relacionado a opção 2.1, mas se o quote for um parágrafo, escal
 
 opcao 4 (analise profunda, ideal? a estrutura de um texto não é apenas uma lista de sentenças, mas existem nestings de textos)
 
-1. Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelectuais paulistas lançaram um manifesto de denúncia contra a guerra e o fascismo, afirmando: "?X"
+1. Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelectuais paulistas lançaram um manifesto de denúncia contra a guerra e o fascismo, afirmando: "BLOCO"
 
-?X = {
+BLOCO = {
 1. Como eles [os intelectuais europeus], nós também compreendemos que as nossas faculdades intelectuais não podem ser colocadas a serviço dos capitalistas e seus bandos fascistas, fatores e preparadores de guerras.
 2. Compreendemos que a nossa finalidade é exatamente evitar que a guerra imperialista aniquile milhares de conquistas do progresso humano, conseguidas à custa dos maiores sacrifícios.
 }
