@@ -13,7 +13,7 @@
 Para a correção manual e arquivos `offset` e geração dos `goffset` deve-se seguir ciclicamente:
 
 1. Requisitos:
-    a. Deve ser gerado o executável `dhbb-nlp/src/sent-convert`, resultado da compilação do arquivo `dhbb-nlp/src/sent-convert.hs` 
+    1) Deve ser gerado o executável `dhbb-nlp/src/sent-convert`, resultado da compilação do arquivo `dhbb-nlp/src/sent-convert.hs` 
 2. Procedimento:
     1) Executar o script `dhbb-nlp/src/get-sents.sh`
     2) Corrigir os dez arquivos `sent` gerados no diretório `temp`
