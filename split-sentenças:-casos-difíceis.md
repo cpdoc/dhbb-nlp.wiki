@@ -42,3 +42,9 @@ Alertando os baianos para que não aderissem à Legião do Nordeste, o jornal ac
 
 duas sentenças ou uma?
 
+# Referencias
+
+- https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ : talvez adorar o formato TEI seja uma solução mas para isso precisamos avaliar o impacto geral. 
+
+
+
