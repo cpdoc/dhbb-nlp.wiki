@@ -46,5 +46,21 @@ duas sentenças ou uma?
 
 - https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ : talvez adorar o formato TEI seja uma solução mas para isso precisamos avaliar o impacto geral. 
 
+```
 
+<p>
+<s id="1">Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelectuais paulistas lançaram um manifesto de denúncia contra a guerra e o fascismo, afirmando:
+<q name="S1">
+ <s id= "2" >Como eles [os intelectuais europeus], nós também compreendemos que as nossas faculdades intelectuais não podem ser colocadas a serviço dos capitalistas e seus bandos fascistas, fatores e preparadores de guerras.</s>
+ <s id= "3" >Compreendemos que a nossa finalidade é exatamente evitar que a guerra imperialista aniquile milhares de conquistas do progresso humano, conseguidas à custa dos maiores sacrifícios.</s></q></s>
+</p>
+
+--> programa -->
+
+1:Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelectuais paulistas lançaram um manifesto de denúncia contra a guerra e o fascismo, afirmando: S1
+
+2:Como eles [os intelectuais europeus], nós também compreendemos que as nossas faculdades intelectuais não podem ser colocadas a serviço dos capitalistas e seus bandos fascistas, fatores e preparadores de guerras.
+
+3:Compreendemos que a nossa finalidade é exatamente evitar que a guerra imperialista aniquile milhares de conquistas do progresso humano, conseguidas à custa dos maiores sacrifícios.
+```
 
