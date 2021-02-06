@@ -33,7 +33,7 @@ Os arquivos YAML no `text` devem ser codificados em UTF-8.
 dhbb/text/1.text: UTF-8 Unicode text
 #+end_example
 
-Em alguns casos, dependendo do editor usado para editar os arquivos no `text`, os arquivos podem conter um marcador extra chamado [[https://en.wikipedia.org/wiki/Byte_order_mark][[BOM]]. Como este marcador pode atrapar a geração dos arquivos `raw`, é conveniente identificar e remover este marcador.
+Em alguns casos, dependendo do editor usado para editar os arquivos no `text`, os arquivos podem conter um marcador extra chamado [[https://en.wikipedia.org/wiki/Byte_order_mark][BOM]]. Como este marcador pode atrapar a geração dos arquivos `raw`, é conveniente identificar e remover este marcador.
 
 O comando =file= (MacOS e Linux)) identifica arquivos com BOM. Para os arquivos
 listados, pode-se confirmar o encoding 'UTF-8 Unicode (with BOM) text' e remover com o comando =dos2unix=.
