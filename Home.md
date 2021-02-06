@@ -48,7 +48,7 @@ http://dhbb.mybluemix.net/dhbb/home.
 
 Etapas:
 
-- [arquivos raw](arquivos-raw)
-- [segmentação em sentenças](sentences)
-- [análise sintática](parsing)
+- [arquivos raw](RawFiles)
+- [segmentação em sentenças](SentenceSegmentation)
+- [análise sintática](Parsing)
 
