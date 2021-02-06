@@ -24,14 +24,14 @@ diretório `raw` foi construído para detectar mudanças no diretório
 `text` e recriar os arquivos `.raw` necessários. O arquivo `Makefile`
 é processado pelo comando =make= (MacOS e Linux).
 
+* Pré-processamento dos arquivos 'text'
+
 Os arquivos YAML no `text` devem ser ASCII codificados em UTF-8.
 
 #+begin_example
 % file dhbb/text/1.text
 dhbb/text/1.text: UTF-8 Unicode text
 #+end_example
-
-* Pré-processamento dos arquivos 'text'
 
 Em alguns casos, dependendo do editor usado para editar os arquivos no
 `text`, os arquivos podem conter um marcador extra chamado
