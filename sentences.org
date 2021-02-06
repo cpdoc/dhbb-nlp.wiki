@@ -21,7 +21,7 @@ Na verdade a escolha de NLTK é basicamente pelo fato dela implementar
 o algoritmo chamado 'Punkt'. Mas investigamos troca-la por pela
 biblioteca haskell [[http://hackage.haskell.org/package/punkt-0.1.1][punkt]].
 
-* Correção manual
+* correção manual
 
 Para a correção manual e arquivos `offset` e geração dos `goffset`
 deve-se seguir ciclicamente:
@@ -51,7 +51,7 @@ O segundo script, por sua vez, compacta os dez arquivos no diretório
 descartados, bem como os `sent` temporários, mantendo-se apenas o
 golden.
 
-* Treino do OpenNLP
+* treino do OpenNLP
 
 1. for f in *.goffset; sent-convert -d $f >> golden.sent; done
 2. chamar openNLP para treinar com golden.sent
@@ -129,21 +129,6 @@ Inspecionar modelo Punkt
    `.abbrev_types` com as abreviações aprendidas. Este, por sua vez,
    possui também metodos como `.add`, `.pop` e outros. (Possivel
    listar com `dir(objeto)`)
-
-** Freeling (deprecated)
-
-Para gerar os arquivos, rode nesta pasta o comando abaixo após 
-iniciar o servidor freeling (vide abaixo).
-
-1) open Freeling server on another terminal:
-
-```bash
-$ cd etc
-$ analyze -f ./pt.cfg --output json --noflush --server --port 8000
-```
-
-(note: no arquivo pt.cfg em etc, temos referencias aos arquivos
-splitter.dat e tokenizer.dat)
 
 * casos difíceis
 
@@ -241,7 +226,10 @@ No arquivo 5948:
 
 duas sentenças ou uma?
 
-Pretendemos estudar e talvez adotar o formato [[https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ][TEI]] como solução mas para isso precisamos avaliar o impacto no atual workflow do projeto.
+* em estudo
+
+Pretendemos estudar e talvez adotar o formato [[https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ][TEI]] como solução mas
+para isso precisamos avaliar o impacto no atual workflow do projeto.
 
 #+begin_example
 <p>
@@ -279,3 +267,18 @@ Deste modo, um programa poderia converter o XML acima para:
 
 onde S1 é um token especial introduzido como complemento do verbo
 afirmar e placeholder para o bloco.
+* Freeling (deprecated)
+
+Para gerar os arquivos, rode nesta pasta o comando abaixo após 
+iniciar o servidor freeling (vide abaixo).
+
+1) open Freeling server on another terminal:
+
+```bash
+$ cd etc
+$ analyze -f ./pt.cfg --output json --noflush --server --port 8000
+```
+
+(note: no arquivo pt.cfg em etc, temos referencias aos arquivos
+splitter.dat e tokenizer.dat)
+
