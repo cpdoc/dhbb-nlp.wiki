@@ -144,6 +144,7 @@ $ analyze -f ./pt.cfg --output json --noflush --server --port 8000
 
 (note: no arquivo pt.cfg em etc, temos referencias aos arquivos
 splitter.dat e tokenizer.dat)
+
 * casos difíceis
 
 No arquivo 5809 temos um exemplo de dificuldade na interação entre:
@@ -240,11 +241,7 @@ No arquivo 5948:
 
 duas sentenças ou uma?
 
-* Referencias
-
-- https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ :
-  talvez adorar o formato TEI seja uma solução mas para isso
-  precisamos avaliar o impacto geral.
+Pretendemos estudar e talvez adotar o formato [[https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ][TEI]] como solução mas para isso precisamos avaliar o impacto no atual workflow do projeto.
 
 #+begin_example
 <p>
