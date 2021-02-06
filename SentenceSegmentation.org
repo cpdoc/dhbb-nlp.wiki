@@ -21,7 +21,7 @@ biblioteca haskell [[http://hackage.haskell.org/package/punkt-0.1.1][punkt]].
 
 * correção manual
 
-Para a correção manual e arquivos `offset` e geração dos `goffset` devemos:
+A idéia dos arquivos 'offset' foi evitar uso desnecessário de espaço, com cópias desnecessárias do conteúdo nos arquivos 'raw'.  Mas editar diretamente os arquivos 'offset' é bastante difícil. Para a correção manual destes antes de renomea-los para `goffset` precisamos transformar o arquivo de offsets em um arquivo texto contendo o texto efetivo das sentenças, uma por linha, identificadas no 'offset'. Usamos a extensão '.sent' para estes arquivos temporários. Então precisamos:
 
 1. converter os arquvios offset em arquivos contendo uma sentença por linha.
 2. examinar e corrigir qualquer segmentação errada deixando uma sentença por linha.
