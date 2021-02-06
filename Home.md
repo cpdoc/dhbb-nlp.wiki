@@ -1,4 +1,3 @@
-# DHBB 
 
 Este projeto trata do processamento dos textos do [Dicionário
 Histórico-Biográfico
@@ -50,6 +49,6 @@ http://dhbb.mybluemix.net/dhbb/home.
 Etapas:
 
 - [arquivos raw](raw)
-- [segmentação em sentenças](sentences.org)
-- [análise sintática](parsing.org)
+- [segmentação em sentenças](sentences)
+- [análise sintática](parsing)
 
