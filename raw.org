@@ -1,0 +1,57 @@
+#+title: arquivos raw
+
+Os verbetes do DHBB são mantidos em arquivos no formato
+[YAML](https://yaml.org) no repositório
+[dhbb](https://github.com/cpdoc/dhbb). A razão deste formato é
+explicada no artigo
+http://arademaker.github.io/bibliography/sda-2013.html. Neste formato,
+o texto de cada verbete é acompanhado de metadados sobre o verbete.
+
+A primeira etapa de processamento constiste em separar os metadados
+dos textos dos verbetes, basicamente criando arquivos texto com um
+parágrafo por linha. Ou seja, a entrada são os arquivos no diretório
+text do repositório dhbb:
+
+https://github.com/cpdoc/dhbb/tree/master/text
+
+E a saída são os arquivos =.raw= no diretório =raw/= do repositório
+dhbb-nlp:
+
+https://github.com/cpdoc/dhbb-nlp/tree/master/raw
+
+Este processamento é determinístico, linhas em branco são
+identificadas como separadores de parágrafos. O arquivo `Makefile` no
+diretório `raw` foi construído para detectar mudanças no diretório
+`text` e recriar os arquivos `.raw` necessários. O arquivo `Makefile`
+é processado pelo comando =make= (MacOS e Linux).
+
+Os arquivos YAML no `text` devem ser ASCII codificados em UTF-8.
+
+#+begin_example
+% file dhbb/text/1.text
+dhbb/text/1.text: UTF-8 Unicode text
+#+end_example
+
+* Marcador BOM 
+
+Em alguns casos, dependendo do editor usado para editar os arquivos no
+`text`, os arquivos podem conter um marcador extra chamado
+[BOM](https://en.wikipedia.org/wiki/Byte_order_mark). Como este
+marcador pode atrapar a geração dos arquivos `raw`, é conveniente
+identificar e remover este marcador.
+
+O comando abaixo identifica arquivos com BOM. Para os arquivos
+listados, pode-se confirmar o encoding 'UTF-8 Unicode (with BOM) text'
+com o comando =file= e remover com o comando =dos2unix=.
+
+: egrep -c "^---$" *.text | awk -F : '$2 == 1 { print }'
+
+https://stackoverflow.com/questions/1068650/using-awk-to-remove-the-byte-order-mark
+
+#+begin_src bash
+  for f in $(find ../raw -size 0); do
+      BN=$(basename $f .raw); awk 'NR==1{sub(/^\xef\xbb\xbf/,"")}1' $BN.text > $BN.new;
+  done
+
+#+end_src
+

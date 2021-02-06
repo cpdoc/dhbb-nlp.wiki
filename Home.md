@@ -1,46 +1,55 @@
 # DHBB 
 
-## Processing the dhbb/text files
+Este projeto trata do processamento dos textos do [Dicionário
+Histórico-Biográfico
+Brasileiro](http://cpdoc.fgv.br/acervo/dhbb). 
 
-O comando abaixo identifica arquivos com BOM. Para os arquivos
-listados, vc pode confirmar o encoding 'UTF-8 Unicode (with BOM) text'
-com o comando =file= e remover com o comando =dos2unix=.
+No [artigo](http://arademaker.github.io/blog/2020/06/04/dhbb.html),
+explico um pouco do que já foi feito e planos futuros. Resumindo, ao
+longo dos anos, aprendemos que ao invés de focarmos em aplicações
+expecíficas, como a extração de relações familiares, dos textos do
+DHBB, melhor seria investimos na criação de 'camadas' de anotações
+sobre os textos, criando assim um
+[corpus](https://en.wikipedia.org/wiki/Text_corpus) a partir dos
+verbetes. Tal corpus irá assim consituir-se um recurso linguistico
+para não apenas aplicações finais, como extração de informações, como
+também para treinamento de ferramentas de processamento de texto ou
+mesmo estudos linguísticos. Desta forma, este projeto trata da
+construção do 'corpus DHBB'.
 
-```bash
-egrep -c "^---$" *.text | awk -F : '$2 == 1 { print }'
-```
+Iniciativa similar foi iniciada pelo projeto Linguateca, os
+interessados podem realizar algumas consultas usando a interface
+[AC/DC](https://www.linguateca.pt/acesso/corpus.php?corpus=DHBB). Destacamos
+que a diferença deste projeto para o projeto da Linguateca é o foco em
+padrões de anotações mais abertos. 
 
-https://stackoverflow.com/questions/1068650/using-awk-to-remove-the-byte-order-mark
+Nossos planos incluem a exploração de vários tipos de processamento,
+não necessariamente alinhados em um pipeline único e
+sequencial. No curso prazo, pretendemos:
 
-```bash
-for f in $(find ../raw -size 0); do BN=$(basename $f .raw); awk 'NR==1{sub(/^\xef\xbb\xbf/,"")}1' $BN.text > $BN.new; done
-```
+1. segmentação dos textos em parágrafos e sentenças. Idealmente
+    modelando estruturas linguísticas mais complicadas como discursos,
+    citações etc.
+   
+2. reconhecimento e classificação de entidades nomeadas.
 
-Para separar metadados:
+3. análise sintática das sentenças.
 
-```sh
-  for f in *.text; do
-      awk 'BEGIN { text=0; } text<=1 {print} /^---$/ { text = text + 1; }' $f > $(basename $f .text).meta ;
-  done
-```
+4. anotação de etiquetas de papéis semânticos.
 
-## Raw directory
+Este wiki estará em constante revisão tentando sempre atualizar a
+documentação sobre as etapas sendo executadas.
 
-Executar o `make`, o arquivo `Makefile` controla o processo chamando o
-`extract.awk`. 
+Os textos do DHBB, sem qualquer processamento linguístico, são
+mantidos no repositório [dhbb](https://github.com/cpdoc/dhbb).
 
+Uma interface preliminar de navegação pelos DHBB onde entidades
+nomeadas são destacadas encontra-se em
+http://dhbb.mybluemix.net/dhbb/home.
 
+Etapas:
 
+- [arquivos raw](raw.org)
+- [segmentação em sentenças](sentences.org)
+- [análise sintática](parsing.org)
 
-## UDP directory
-
-`awk -F \: 'BEGIN {OFS="|"} {n=split($2, arr, /\|/); for (i=1;i<=n;++i) print $1, NR, arr[i] }' nomes.txt > nomes-splited.txt`
-
-```bash
-time find ~/work/cpdoc/dhbb/raw -name "*.raw" | xargs ./udpipe --tokenize --tag --parse --outfile=../../cpdoc/dhbb/udp/{}.conllu ../udpipe-ud-2.0-conll17-170315/models/portuguese-ud-2.0-conll17-170315.udpipe
-```
-     
-### Links
-
-- http://pyyaml.org/wiki/PyYAMLDocumentation
-- http://www.w3.org/TR/rdf-sparql-query/

@@ -1,0 +1,284 @@
+#+title: Segmentação de sentenças
+
+No diretório =sent= temos:
+
+- .offset :: arquivos com begin/end para cada sentença do respectivo
+  arquivo raw
+- .goffset :: golden offset onde todos os begin/end foram conferidos
+- .sent ::  arquivos temporarios com uma sentença por linha (criados
+  via descompactacao de .offset ou .goffset)
+- .diff :: arquivos praticamente iguais aos .offset ou .goffset mas
+  contendo id da ferramenta que produziu o begin/end e apenas os pares
+  em que as ferramentas divergiram
+
+Atualmente usamos duas ferramentas para segmentação e tentamos
+identificar possíveis erros a partir da divergência das ferramentas: 
+
+- [[http://opennlp.sourceforge.net][openNLP]]
+- [[http://www.nltk.org][NLTK]] 
+
+Na verdade a escolha de NLTK é basicamente pelo fato dela implementar
+o algoritmo chamado 'Punkt'. Mas investigamos troca-la por pela
+biblioteca haskell [[http://hackage.haskell.org/package/punkt-0.1.1][punkt]].
+
+* Correção manual
+
+Para a correção manual e arquivos `offset` e geração dos `goffset`
+deve-se seguir ciclicamente:
+
+1. Requisitos:
+
+Deve ser gerado o executável `dhbb-nlp/src/sent-convert`, resultado da
+compilação do arquivo `dhbb-nlp/src/sent-convert.hs`
+
+2. Procedimento:
+
+1. Executar o script `dhbb-nlp/src/get-sents.sh`
+2. Corrigir os dez arquivos `sent` gerados no diretório `temp`
+3. Executar o script `dhbb-nlp/src/create-golden.sh`
+
+O primeiro script pegará os dez menores arquivos `offset` e gerará os
+respectivos `sent` no diretório `temp`. Para essa etapa, caso não haja
+arquivo `diff` respecivo, é realizado uma descompactação. Caso
+contrário, roda-se novamente a segmentação no arquivo `raw` para que o
+`sent` a ser analizado esteja completo. Ademais, o script encaminha
+para o output a informação de qual(is) os arquivos em questão possuiam
+`diff`.
+
+O segundo script, por sua vez, compacta os dez arquivos no diretório
+`temp` para o `dhbb-nlp/sents`, ultilizando o formato
+`goffset`. Ademais, os respectivos arquivos `offset` e `diff` são
+descartados, bem como os `sent` temporários, mantendo-se apenas o
+golden.
+
+* Treino do OpenNLP
+
+1. for f in *.goffset; sent-convert -d $f >> golden.sent; done
+2. chamar openNLP para treinar com golden.sent
+3. remover golden.sent
+
+Executar: `src/train-opennlp.sh`
+
+Os arquivos pertinentes ao treino do modelo são:
+
+sentences_gold.sent
+src/params.opennlp
+
+O arquivo amostras_DHBB.sent contém uma amostra de aproximadamente 200
+frases do DHBB onde o modelo pré treinado do Bosque errou a
+segmentação O arquivo param.txt possui os parâmetros do treino. A
+ideia é unir essas frases ao Bosque e retreinar o modelo.
+
+Para tal, proceda da seguinte maneira, faça o download do arquivo de
+treino do Bosque:
+
+: wget https://github.com/UniversalDependencies/UD_Portuguese-Bosque/raw/master/pt_bosque-ud-train.conllu`
+
+Utilize o conversor do OpenNLP para extrair as sentenças do arquivo
+.conllu de treino do Bosque.
+
+: opennlp SentenceDetectorConverter conllu -sentencesPerSample 10 -data pt_bosque-ud-train.conllu > bosque_train.sent
+
+Agora una os dois arquivos 
+
+: cat bosque_train.sent amostras_dhbb.sent > arquivo_treino.sent
+
+Use o arquivo arquivo_treino.sent para treinar o modelo
+
+: opennlp SentenceDetectorTrainer -lang portuguese -model bosque_model.opennlp -data arquivo_treino.sent -encoding utf-8 -params param.txt
+
+Remova os arquivos não mais necessários
+
+: rm amostras_dhbb.sent arquivo_treino.sent bosque_train.sent pt_bosque-ud-train.conllu
+
+* Python NLTK
+
+Criar um ambiente virtual para o Python e activar ele. Vc pode ter um
+ambiente específico para o projeto ou algum ambiente compartilhado no
+seu home.
+
+https://docs.python.org/3/tutorial/venv.html
+
+Instalar o NLTK depois de activar o virtual environment:
+
+#+begin_src 
+source bin/activate
+pip install nltk
+#+end_src
+
+Carregar o virtual environment do python (com python3, nltk
+dependencies)
+
+: source ~/env/bin/active
+
+Treino NLTK Punkt
+ 
+1. for f in *.goffset; sent-convert -d $f >> golden.sent; done
+2. python script using atribute `.train()` from `nltk.tokenize.punkt.PunktSentenceTokenizer()`
+
+Vide https://stackoverflow.com/questions/21160310/training-data-format-for-nltk-punkt
+
+Inspecionar modelo Punkt
+
+1. importar `punkt`de `nltk.tokenize` e `pickle`.
+2. ler arquivo pickle do modelo em binario:
+   `m=open('dhbb-nlp/src/model_punkt.pickle','rb')`
+3. modelo obtido a partir da leitura desse objeto:
+   `model=pickle.load(m)`
+4. `model._params` é um objeto interessante que contem, por exemplo,
+   `.abbrev_types` com as abreviações aprendidas. Este, por sua vez,
+   possui também metodos como `.add`, `.pop` e outros. (Possivel
+   listar com `dir(objeto)`)
+
+** Freeling (deprecated)
+
+Para gerar os arquivos, rode nesta pasta o comando abaixo após 
+iniciar o servidor freeling (vide abaixo).
+
+1) open Freeling server on another terminal:
+
+```bash
+$ cd etc
+$ analyze -f ./pt.cfg --output json --noflush --server --port 8000
+```
+
+(note: no arquivo pt.cfg em etc, temos referencias aos arquivos
+splitter.dat e tokenizer.dat)
+* casos difíceis
+
+No arquivo 5809 temos um exemplo de dificuldade na interação entre:
+
+1. aspas abrangendo mais de uma sentenca.
+2. complementos sentenciais
+
+Opção 1 (simplista, textos são listas de sentenças. é `afirmando`
+torna-se um modificador sem complemento na primeira sentença)
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando:
+
+2. “Como eles [os intelectuais europeus], nós também compreendemos que
+   as nossas faculdades intelectuais não podem ser colocadas a serviço
+   dos capitalistas e seus bandos fascistas, fatores e preparadores de
+   guerras.
+
+3. Compreendemos que a nossa finalidade é exatamente evitar que a
+   guerra imperialista aniquile milhares de conquistas do progresso
+   humano, conseguidas à custa dos maiores sacrifícios.”
+
+Opção 2 (inconsistente, porque complemento de 'afirmando' não é apenas
+primera sentença no bloco entre aspas)
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando: “Como eles [os
+   intelectuais europeus], nós também compreendemos que as nossas
+   faculdades intelectuais não podem ser colocadas a serviço dos
+   capitalistas e seus bandos fascistas, fatores e preparadores de
+   guerras.
+
+2. Compreendemos que a nossa finalidade é exatamente evitar que a
+   guerra imperialista aniquile milhares de conquistas do progresso
+   humano, conseguidas à custa dos maiores sacrifícios.”
+
+
+Opção 2.1 (inconsistente, porque perdemos o complemento de `afirmando`
+e forçamos duas sentenças serem interpretadas como apenas uma apenas
+por causa das aspas)
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando:
+
+2. “Como eles [os intelectuais europeus], nós também compreendemos que
+   as nossas faculdades intelectuais não podem ser colocadas a serviço
+   dos capitalistas e seus bandos fascistas, fatores e preparadores de
+   guerras. Compreendemos que a nossa finalidade é exatamente evitar
+   que a guerra imperialista aniquile milhares de conquistas do
+   progresso humano, conseguidas à custa dos maiores sacrifícios.”
+
+
+Opção 3 (meio relacionado a opção 2.1, mas se o quote for um
+parágrafo, escala?)
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando: “Como eles [os
+   intelectuais europeus], nós também compreendemos que as nossas
+   faculdades intelectuais não podem ser colocadas a serviço dos
+   capitalistas e seus bandos fascistas, fatores e preparadores de
+   guerras. Compreendemos que a nossa finalidade é exatamente evitar
+   que a guerra imperialista aniquile milhares de conquistas do
+   progresso humano, conseguidas à custa dos maiores sacrifícios.”
+
+
+Opção 4 (analise profunda, ideal? a estrutura de um texto não é apenas
+uma lista de sentenças, mas existem nestings de textos)
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando: "BLOCO"
+
+BLOCO = {
+
+ 1. Como eles [os intelectuais europeus], nós também compreendemos que
+    as nossas faculdades intelectuais não podem ser colocadas a
+    serviço dos capitalistas e seus bandos fascistas, fatores e
+    preparadores de guerras.
+
+ 2. Compreendemos que a nossa finalidade é exatamente evitar que a
+    guerra imperialista aniquile milhares de conquistas do progresso
+    humano, conseguidas à custa dos maiores sacrifícios.
+}
+
+No arquivo 5948:
+
+  Alertando os baianos para que não aderissem à Legião do Nordeste, o
+  jornal aconselhava-os a rejeitarem-na com as palavras de Severino
+  Vieira: “A Bahia não se dá e não se vende”.
+
+duas sentenças ou uma?
+
+* Referencias
+
+- https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COHQQ :
+  talvez adorar o formato TEI seja uma solução mas para isso
+  precisamos avaliar o impacto geral.
+
+#+begin_example
+<p>
+  <s id="1">Em novembro de 1933, quando o nazismo controlava já toda a
+  Alemanha, os intelectuais paulistas lançaram um manifesto de
+  denúncia contra a guerra e o fascismo, afirmando:
+
+  <q name="S1">
+    <s id= "2" >Como eles [os intelectuais europeus], nós também
+    compreendemos que as nossas faculdades intelectuais não podem ser
+    colocadas a serviço dos capitalistas e seus bandos fascistas,
+    fatores e preparadores de guerras.</s> <s id= "3" >Compreendemos
+    que a nossa finalidade é exatamente evitar que a guerra
+    imperialista aniquile milhares de conquistas do progresso humano,
+    conseguidas à custa dos maiores sacrifícios.</s>
+  </q>
+  </s>
+</p>
+#+end_example
+
+Deste modo, um programa poderia converter o XML acima para:
+
+1. Em novembro de 1933, quando o nazismo controlava já toda a
+   Alemanha, os intelectuais paulistas lançaram um manifesto de
+   denúncia contra a guerra e o fascismo, afirmando: S1
+
+2. Como eles [os intelectuais europeus], nós também compreendemos que
+   as nossas faculdades intelectuais não podem ser colocadas a serviço
+   dos capitalistas e seus bandos fascistas, fatores e preparadores de
+   guerras.
+
+3. Compreendemos que a nossa finalidade é exatamente evitar que a
+   guerra imperialista aniquile milhares de conquistas do progresso
+   humano, conseguidas à custa dos maiores sacrifícios.
+
+onde S1 é um token especial introduzido como complemento do verbo
+afirmar e placeholder para o bloco.
