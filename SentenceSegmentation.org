@@ -119,7 +119,13 @@ Inspecionar modelo Punkt
 
 * casos difíceis
 
-No arquivo 5809 temos um exemplo de dificuldade na interação entre:
+** No arquivo 5809 
+
+#+begin_quote
+Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelectuais paulistas lançaram um manifesto de denúncia contra a guerra e o fascismo, afirmando: “Como eles [os intelectuais europeus], nós também compreendemos que as nossas faculdades intelectuais não podem ser colocadas a serviço dos capitalistas e seus bandos fascistas, fatores e preparadores de guerras. Compreendemos que a nossa finalidade é exatamente evitar que a guerra imperialista aniquile milhares de conquistas do progresso humano, conseguidas à custa dos maiores sacrifícios.”
+#+end_quote
+
+O difícil aqui é:
 
 1. aspas abrangendo mais de uma sentenca.
 2. complementos sentenciais
@@ -205,11 +211,11 @@ BLOCO = {
     humano, conseguidas à custa dos maiores sacrifícios.
 }
 
-No arquivo 5948:
+** No arquivo 5948
 
-  Alertando os baianos para que não aderissem à Legião do Nordeste, o
-  jornal aconselhava-os a rejeitarem-na com as palavras de Severino
-  Vieira: “A Bahia não se dá e não se vende”.
+#+begin_quote
+Alertando os baianos para que não aderissem à Legião do Nordeste, o jornal aconselhava-os a rejeitarem-na com as palavras de Severino Vieira: “A Bahia não se dá e não se vende”.
+#+end_quote
 
 duas sentenças ou uma?
 
