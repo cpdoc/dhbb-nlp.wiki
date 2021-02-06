@@ -49,7 +49,7 @@ http://dhbb.mybluemix.net/dhbb/home.
 
 Etapas:
 
-- [arquivos raw](raw.org)
+- [arquivos raw](raw)
 - [segmentação em sentenças](sentences.org)
 - [análise sintática](parsing.org)
 
