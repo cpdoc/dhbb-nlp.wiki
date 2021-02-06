@@ -1,5 +1,3 @@
-#+title: Segmentação de sentenças
-
 No diretório =sent= temos:
 
 - .offset :: arquivos com begin/end para cada sentença do respectivo
