@@ -31,7 +31,7 @@ Os arquivos YAML no `text` devem ser ASCII codificados em UTF-8.
 dhbb/text/1.text: UTF-8 Unicode text
 #+end_example
 
-* Marcador BOM 
+* Pré-processamento dos arquivos 'text'
 
 Em alguns casos, dependendo do editor usado para editar os arquivos no
 `text`, os arquivos podem conter um marcador extra chamado
@@ -39,18 +39,20 @@ Em alguns casos, dependendo do editor usado para editar os arquivos no
 marcador pode atrapar a geração dos arquivos `raw`, é conveniente
 identificar e remover este marcador.
 
-O comando abaixo identifica arquivos com BOM. Para os arquivos
-listados, pode-se confirmar o encoding 'UTF-8 Unicode (with BOM) text'
-com o comando =file= e remover com o comando =dos2unix=.
+O comando =file= (MacOS e Linux)) identifica arquivos com BOM. Para os arquivos
+listados, pode-se confirmar o encoding 'UTF-8 Unicode (with BOM) text' e remover com o comando =dos2unix=.
 
-: egrep -c "^---$" *.text | awk -F : '$2 == 1 { print }'
-
-https://stackoverflow.com/questions/1068650/using-awk-to-remove-the-byte-order-mark
+Também podemos executar
 
 #+begin_src bash
   for f in $(find ../raw -size 0); do
       BN=$(basename $f .raw); awk 'NR==1{sub(/^\xef\xbb\xbf/,"")}1' $BN.text > $BN.new;
   done
-
 #+end_src
+
+como sugerido [[https://stackoverflow.com/questions/1068650/using-awk-to-remove-the-byte-order-mark][aqui]].
+
+Outro erro comum na edição dos arquivos 'text' é não usar o separador entre metadados e texto de forma correta. O comando abaixo identifica este tipo de erro:
+
+: egrep -c "^---$" *.text | awk -F : '$2 == 1 { print }'
 
