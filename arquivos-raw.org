@@ -1,4 +1,3 @@
-#+title: arquivos raw
 
 Os verbetes do DHBB são mantidos em arquivos no formato
 [YAML](https://yaml.org) no repositório
