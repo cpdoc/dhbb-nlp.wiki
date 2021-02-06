@@ -26,7 +26,7 @@ diretório `raw` foi construído para detectar mudanças no diretório
 
 * Pré-processamento dos arquivos 'text'
 
-Os arquivos YAML no `text` devem ser ASCII codificados em UTF-8.
+Os arquivos YAML no `text` devem ser codificados em UTF-8.
 
 #+begin_example
 % file dhbb/text/1.text
