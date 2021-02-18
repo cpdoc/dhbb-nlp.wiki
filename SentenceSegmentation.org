@@ -16,7 +16,7 @@ identificar possíveis erros a partir da divergência das ferramentas:
 - [[http://www.nltk.org][NLTK]] 
 
 Na verdade a escolha de NLTK é basicamente pelo fato dela implementar
-o algoritmo chamado 'Punkt'. Mas investigamos troca-la por pela
+o algoritmo chamado 'Punkt'. Mas investigamos troca-la pela
 biblioteca haskell [[http://hackage.haskell.org/package/punkt-0.1.1][punkt]].
 
 * correção manual
@@ -34,7 +34,7 @@ Os passos abaixo foram testado no MacOS e Linux. Deve ser gerado o executável `
 3. Executar o script `dhbb-nlp/src/create-golden.sh`
 
 O primeiro script pegará os dez menores arquivos `offset` e gerará os respectivos `sent` no diretório `temp`. Para essa etapa, caso não haja
-arquivo `diff` respecivo, é realizado uma descompactação. Caso contrário, roda-se novamente a segmentação no arquivo `raw` para que o `sent` a ser analizado esteja completo. Ademais, o script encaminha para o output a informação de qual(is) os arquivos em questão possuiam `diff`.
+arquivo `diff` respectivo, é realizado uma descompactação. Caso contrário, roda-se novamente a segmentação no arquivo `raw` para que o `sent` a ser analizado esteja completo. Ademais, o script encaminha para o output a informação de qual(is) os arquivos em questão possuiam `diff`.
 
 O segundo script, por sua vez, compacta os dez arquivos no diretório `temp` para o `dhbb-nlp/sents`, ultilizando o formato `goffset`. Ademais, os respectivos arquivos `offset` e `diff` são descartados, bem como os `sent` temporários, mantendo-se apenas o golden.
 
@@ -53,7 +53,7 @@ src/params.opennlp
 
 O arquivo amostras_DHBB.sent contém uma amostra de aproximadamente 200
 frases do DHBB onde o modelo pré treinado do Bosque errou a
-segmentação O arquivo param.txt possui os parâmetros do treino. A
+segmentação. O arquivo param.txt possui os parâmetros do treino. A
 ideia é unir essas frases ao Bosque e retreinar o modelo.
 
 Para tal, proceda da seguinte maneira, faça o download do arquivo de
@@ -80,13 +80,13 @@ Remova os arquivos não mais necessários
 
 * Python NLTK
 
-Criar um ambiente virtual para o Python e activar ele. Vc pode ter um
+Criar um ambiente virtual para o Python e ativar ele. Você pode ter um
 ambiente específico para o projeto ou algum ambiente compartilhado no
 seu home.
 
-https://docs.python.org/3/tutorial/venv.html
+[[https://docs.python.org/3/tutorial/venv.html]]
 
-Instalar o NLTK depois de activar o virtual environment:
+Instalar o NLTK depois de ativar o virtual environment:
 
 #+begin_src 
 source bin/activate
@@ -103,7 +103,7 @@ Treino NLTK Punkt
 1. for f in *.goffset; sent-convert -d $f >> golden.sent; done
 2. python script using atribute `.train()` from `nltk.tokenize.punkt.PunktSentenceTokenizer()`
 
-Vide https://stackoverflow.com/questions/21160310/training-data-format-for-nltk-punkt
+Vide [[https://stackoverflow.com/questions/21160310/training-data-format-for-nltk-punkt]]
 
 Inspecionar modelo Punkt
 
@@ -127,7 +127,7 @@ Em novembro de 1933, quando o nazismo controlava já toda a Alemanha, os intelec
 
 O difícil aqui é:
 
-1. aspas abrangendo mais de uma sentenca.
+1. aspas abrangendo mais de uma sentença.
 2. complementos sentenciais
 
 Opção 1 (simplista, textos são listas de sentenças. é `afirmando`
