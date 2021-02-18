@@ -6,7 +6,7 @@ explicada no
 [[http://arademaker.github.io/bibliography/sda-2013.html][artigo]]. Neste formato,
 o texto de cada verbete é acompanhado de metadados sobre o verbete.
 
-A primeira etapa de processamento constiste em separar os metadados
+A primeira etapa de processamento consiste em separar os metadados
 dos textos dos verbetes, basicamente criando arquivos texto com um
 parágrafo por linha. Ou seja, a entrada são os arquivos no diretório
 text do repositório dhbb:
@@ -16,7 +16,7 @@ text do repositório dhbb:
 E a saída são os arquivos =.raw= no diretório =raw/= do repositório
 dhbb-nlp:
 
-https://github.com/cpdoc/dhbb-nlp/tree/master/raw
+[[https://github.com/cpdoc/dhbb-nlp/tree/master/raw]]
 
 Este processamento é determinístico, linhas em branco são
 identificadas como separadores de parágrafos. O arquivo `Makefile` no
