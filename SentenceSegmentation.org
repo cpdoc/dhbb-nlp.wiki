@@ -12,7 +12,7 @@ No diretório =sent= temos:
 Atualmente usamos duas ferramentas para segmentação e tentamos
 identificar possíveis erros a partir da divergência das ferramentas: 
 
-- [[http://opennlp.sourceforge.net][openNLP]]
+- [[http://opennlp.apache.org][openNLP]]
 - [[http://www.nltk.org][NLTK]] 
 
 Na verdade a escolha de NLTK é basicamente pelo fato dela implementar
