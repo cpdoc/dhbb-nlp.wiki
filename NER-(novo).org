@@ -30,6 +30,7 @@ Usada para classificar o nome próprio do indivíduo referenciado pela menção.
 ** Instituicao
 
 Usada para classificar nomes de instituições civis e militares e órgãos em geral, tanto do setor público quanto do setor privado ou, ainda, do terceiro setor, como organizações político-administrativas em suas diferentes instâncias de poder, empresas e entidades comerciais ou filantrópicas, dentre outras. Nomes próprios de jornais e revistas também devem ser classificados como instituição (ex: `Careta`, `Gazeta de Noticias`, `O Globo`). Note que mesmo aquelas ocorrências de instituições cujos nomes foram grafados em letras minúsculas (ex: `assembleia nacional constituinte`) devem ser anotadas.
+
 Quando o nome da instituição contém uma estrutura interna que especifica um órgão interno da instituição principal (como em `[Gabinete Militar] da [Presidência da República]`) ou uma atribuição geopolítica (ex: `[Universidade Federal] do [Rio de Janeiro]`), deve-se classificar levando em conta o sentido semântico. No primeiro caso, tanto `Gabinete Militar` quanto `Presidência da República` fazem sentido separadamente ao dar uma ideia de instituição (o `Gabinete` é um órgão interno da `Presidência` e ambos podem ser reconhecidos como uma instituição - juntos apenas qualificam melhor a parte da instituição destacada na menção). Daí se dever anotar separadamente: `[Gabinete Militar] da [Presidência da República]`, ao invés de `Gabinete Militar da Presidência da República`. Já no caso da Universidade Federal do Rio de Janeiro, anotar separadamente significaria associar a ideia de instituição à `Universidade Federal`, remetendo `Rio de Janeiro` à noção de GPE. Por este motivo, situações do gênero devem ser anotadas como uma única entidade nomeada, no caso, como uma instituição (`Universidade Federal do Rio de Janeiro`). Além de ignorar a estrutura interna da entidade nomeada, sabe-se que anotações longas deste tipo podem dificultar o aprendizado da máquina. A própria documentação do [[https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-user-guide][WKS]] admite:
 
 1. Some decisions regarding annotation guidelines are arbitrary, like whether car trim lines should be considered part of model names, such as Camry or Camry LX. Which of the policies is chosen is far less important than that the project team agrees on one or the other and annotates in accordance with that policy consistently.
@@ -43,33 +44,36 @@ Por fim, segue indefinido se convém anotar como instituição grupos de indiví
 
 ** Data
 
-Usada para classificar expressões temporais que remetam à ideia de duração ou especifiquem datas e horas sob qualquer granularidade. Para facilitar as anotações, seguimos algumas regras básicas do manual do KLUE:
-1. Uma expressão temporal deve conter pelo menos uma palavra de unidade de tempo. Por exemplo, "a última vez" não é considerada uma expressão temporal.
-2. Palavras como "ao redor", "sobre", "quase" devem ser incluídas. Por exemplo, "[por volta das 19h de ontem]", "quase 2 horas".
-6
-• Palavras comparativas como "mais que" também devem ser incluídas. Por exemplo, "[mais de 4 dias]", "[não menos de 3 horas]".
-. A decisão mais difícil é quando incluir ou não preposições como parte da anotação. O risco aqui é o nome ‘data’ dado ao tipo ser muito restrito. Um nome melhor seria `expressão de tempo` ou `expressão temporal`, é isso que queremos anotar com este tipo. Pode ser que no futuro seja importante refinar este tipo e reconhecer subtipos, mas o objetivo inicial é capturar todas as expressões que remetem a um momento ou intervalo entre momentos, considerando as diferentes níveis: século, ano, mês, dia ou mesmo hora etc.
+Usada para classificar expressões temporais que remetam à ideia de duração ou especifiquem datas e horas sob qualquer granularidade. Para facilitar as anotações, deve-se endossar três regras básicas do manual do [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM:
 
-As únicas coisas que ficam fora deste tipo são períodos que recebem nomes como `Segunda Guerra Mundial`, veja abaixo *Período*. Incluir nomes no mesmo tipo iria confundir muito o sistema.
+1. Uma expressão temporal deve conter pelo menos uma palavra de unidade de tempo. Por exemplo, `a última vez` não é considerada uma expressão temporal.
 
-A expressão deve ser mais inclusiva possível. Então `dia 12 de março de 1999` é melhor que apenas `12 de março de 1999`. O mesmo para `ano 1999`. Entendendo o tipo como expressão temporal, estas incluem não apenas um momento específico mas também um período/intervalo de tempo. Logo `1991-1995` seria um anotação, de um intervalo. O mesmo para `entre março de 1999 e abril de 2000`. 
+2. Palavras como `ao redor`, `sobre`, `quase` devem ser incluídas. Por exemplo, `[por volta das 19h de ontem]`, `quase 2 horas`.
 
-Este ultimo caso levanta outro problema: incluir ou não as preposições? `no dia 3 de agosto` ou apenas `dia 3 de agosto`? Note que `no` é uma contração no Português em+o, e pensando assim na verdade temos `em o dia 3 de agosto`. E `entre março de 1999 e abril de 2000` ou apenas `março de 1999 e abril de 2000`? Aqui tirar o `entre` parece não capturar toda o significado de intervalo. Por enquanto, podemos usar nossas intuições assumindo a intenção de anotar o span do texto que captura toda a expressão temporal. 
+3. Palavras comparativas como `mais que` também devem ser incluídas. Por exemplo, `[mais de 4 dias]`, `[não menos de 3 horas]`.
+
+Por ora, segue indefinido se a preposição `durante` deve ser anotada. No caso, como classificar `durante quase dois dias`?
+
+Não se deve anotar como data períodos nomeados, como `Segunda Guerra Mundial`. Para mais, veja abaixo *Período*.
+
+Uma outra regra que se deve seguir é anotar a expressão mais inclusiva possível. Significa preferir `dia 12 de março de 1999` em detrimento de apenas `12 de março de 1999`. O mesmo para `ano 1999`. Vale lembrar que as expressões temporais incluem não apenas um momento específico no tempo cravado por uma data conhecida, mas também um período/intervalo de tempo fixado. Assim, cabe anotar `1991-1995` como data, pois remete a um intervalo. O mesmo cabe para `entre março de 1999 e abril de 2000`. Contudo, este último caso levanta o problema de incluir ou excluir as preposições da anotação. Do ponto de vista prático, há de se discutir se convém anotar `no dia 3 de agosto` ou, apenas, `dia 3 de agosto`. Note que `no` é uma contração no Português de em+o. Por extensão do raciocínio, o exemplo precedente poderia ser reescrito como `em o dia 3 de agosto`. Mantendo a problematização das preposições, cria-se a dúvida sobre a conveniência de anotar `entre março de 1999 e abril de 2000` ou cravar, somente, `março de 1999 e abril de 2000`. Desta vez, excluir o `entre` da anotação parece não capturar todo o significado de intervalo. A solução atual do projeto de anotação do DHBB tem sido anotar o span do texto que captura toda a expressão temporal. 
+
+Futuramente, devemos renomear o tipo ‘data‘ no sistema para `expressão temporal`, que capta melhor o significado desta entidade nos moldes como a definimos. Pode ser que no futuro seja importante refinar este tipo e reconhecer subtipos, mas o objetivo inicial é capturar todas as expressões que remetem a um momento ou intervalo entre momentos, considerando as diferentes níveis: século, ano, mês, dia ou mesmo hora etc.
 
 ** Lei
 
-Nomes de leis, projetos de leis, acordos, decretos, tratados, decisões ou casos judiciais. Em suma, qualquer documento com valor legal. Indiscutivelmente o nome `lei` não parece ser adequado para o tipo, isto pode ser revisado.
-
-Um possível melhor nome seria `formulação política: planos, programas, projetos, reformas e alianças (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica), além de leis, decretos, códigos e constituições.
+Usada para classificar qualquer documento com valor legal, como nomes de leis e projetos de lei, acordos, decretos, tratados, decisões ou casos judiciais. Futuramente poderemos revisar o nome desta entidade para o termo mais genérico de `norma jurídica`, remetendo especificamente à ideia de leis, decretos, códigos e constituições, além de criar um outro tipo de entidade denominado de `formulação política`, destinado à imagem de planos, programas, projetos, reformas e alianças políticas (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica).
 
 ** Periodo
 
-Nomes de períodos históricos. Por exemplo, `Segunda Guerra Mundial`. A idéia deste tipo foi capturar expressões temporais que recebem nomes próprios e geralmente são grafadas em maiúsculas. 
+Usada para classificar períodos históricos nomeados pela historiografia enquanto tais. Por exemplo, `Segunda Guerra Mundial`, `Revolução de 1930`. Note que `período` remonta a expressões temporais que receberam nomes próprios no decurso da história, inclusive recebendo grafia em maiúsculas.
 
-Podemos usar o nome `evento` talvez. Uma ocorrência pública marcante e nomeada (guerra, manifestação, desfile, deposição, revolta, golpe, passeata, atentado, reunião). 
+Contudo, deve-se anotar como período os referidos casos mesmo quando grafados em minúsculas (ex: `movimento constitucionalista`). 
+
+Já se considerou alterar o nome desta entidade para `evento`, no sentido de transmitir justamente a ideia de uma ocorrência pública marcante e nomeada (guerra, manifestação, desfile, deposição, revolta, golpe, passeata, atentado, reunião). Entretanto, segue também aberta a possibilidade de criar uma entidade denominada `evento` para anotar expressões verbais.
 
 ** Documento
 
-Este tipo para gerar bastante confusão com `lei`. Existe para qualquer outro documento que não tenha um valor legal mas seja relevante de anotação. Em algum momento usamos para anotação de títulos de trabalhos como livros, artigos etc. Suspeito que isto pode gerar grande confusão para o sistema, mas por outro lado, parece bastante relevante para IE dos dados do DHBB. Em especial, muitos verbetes terminam com a bibliografia do verbetado.
+Usada para classificar publicações sem valor legal, mas de relevância para a trajetória do verbetado, como livros e artigos de sua autoria (remetendo à sua produção intelectual e bibliográfica), além de artigos de jornais e revistas importantes na descrição da sua trajetória.
 
-Podemos ainda futuramente distinguir documentos em dois tipos básicos: os de produção privada (obras produzidas pelos biografados, cartas, anotações e diários); e os de imprensa, para jornais e revistas. Mas se formos assim definir, deve ficar claro que uma revista é uma instituição e também um veículo de informação. Documentos seriam artigos neste veículo.
+Futuramente há de se considerar renomear este tipo de entidade para `Publicacao`, justamente para evitar confusão com o tipo `lei`. Mais do que isso: existe a possibilidade de distinguir as publicações em dois tipos diferentes: 1) as de origem privada (obras produzidas pelos biografados, cartas, anotações e diários) e 2) as produzidas pela imprensa, basicamente por jornais e revistas. Neste caso, a revista ou o jornal representariam uma instituição e, ao mesmo tempo, um veículo de informação, de modo que suas publicações significariam artigos deste veículo.
