@@ -17,7 +17,7 @@ O sistema atual de entidades nomeadas adotado pelo projeto de anotação do DHBB
 
 A seguir, encontram-se detalhados todos os tipos de entidades nomeadas empregados atualmente no projeto de anotação do DHBB. 
 
-** ** GPE
+** GPE
 
 Trata-se da sigla para `geopolitical entity`, usada para classificar todos os tipos de divisões geopolíticas identificadas por nomes próprios, como continentes (ex: `Ásia`), países (ex: `Chile`), estados (ex: `Bahia`), regiões (ex: `Norte`), municípios (`Chapecó`), distritos (ex: `Rio do Ouro` [para Magé]) e bairros (ex: `Flamengo`). Palavras genéricas que remetem à ideia de GPE, como `país` ou `município`, não devem ser anotadas como GPE, /strictu sensu/ reservada por este guia de anotação para divisões geopolíticas identificadas por nomes próprios. Da mesma forma, não devem ser anotados como GPE nomes próprios de lugares geográficos como montanhas, lagos e mares. Havendo necessidade, um tipo específico poderá ser definido para identifica-las no projeto de anotação. 
 
@@ -25,23 +25,21 @@ Importante: não foi definido por este guia um tipo específico de entidade nome
 
 ** Pessoa
 
-Nomes de pessoas.
+Usada para classificar o nome próprio do indivíduo referenciado pela menção. Títulos nobiliárquicos que precedem o nome próprio não devem ser anotados (ex: anote `Eusébio Scheid` ao invés de `Dom Eusébio Scheid`). 
 
 ** Instituicao
 
-Nomes de instituições, grupos, comissões, nomes de jornais/revistas ou qualquer outra entidade/organização composta por pessoas para um dado fim. Qualquer entidade comercial, militar, educacional ou civíl está neste grupo. Engloba empresa privada ou governamental; instituições de um modo geral; órgãos de um modo geral; organizações político-administrativas; instâncias de um modo geral; e grupos de indivíduos (formalizados ou não) que detenham um nome cristalizado (comissões, grupos guerrilheiros, etc).   
-
-A decisão mais complicada durante a anotação e o escopo que deve ser tomado para identificação do nome. Em aberto temos o problema de como tratar nomes de entidade alinhados à outros nomes como `[Universidade Federal do [Rio de Janeiro]/GPE]/INSTITUICAO`. Este fenômeno é tão comum no DHBB que talvez mereça um tratamento adequado ao invés da simples decisão de tratar todo o span como instituição ou desmembrar como instituição e GPE.
-
-Por exemplo, anotamos por enquanto, `Tribunal Regional Eleitoral do Rio de Janeiro` sendo tudo uma instituição. Mas isto pode ser um problema para o aprendizado da maquina primeiro por acabar ficando uma anotação longa. Segundo porque não capturamos o fato deste nome ter uma estrutura interna. 
-
-Na documentação do [[https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-user-guide][WKS]]:
+Usada para classificar nomes de instituições civis e militares e órgãos em geral, tanto do setor público quanto do setor privado ou, ainda, do terceiro setor, como organizações político-administrativas em suas diferentes instâncias de poder, empresas e entidades comerciais ou filantrópicas, dentre outras. Nomes próprios de jornais e revistas também devem ser classificados como instituição (ex: `Careta`, `Gazeta de Noticias`, `O Globo`). Note que mesmo aquelas ocorrências de instituições cujos nomes foram grafados em letras minúsculas (ex: `assembleia nacional constituinte`) devem ser anotadas.
+Quando o nome da instituição contém uma estrutura interna que especifica um órgão interno da instituição principal (como em `[Gabinete Militar] da [Presidência da República]`) ou uma atribuição geopolítica (ex: `[Universidade Federal] do [Rio de Janeiro]`), deve-se classificar levando em conta o sentido semântico. No primeiro caso, tanto `Gabinete Militar` quanto `Presidência da República` fazem sentido separadamente ao dar uma ideia de instituição (o `Gabinete` é um órgão interno da `Presidência` e ambos podem ser reconhecidos como uma instituição - juntos apenas qualificam melhor a parte da instituição destacada na menção). Daí se dever anotar separadamente: `[Gabinete Militar] da [Presidência da República]`, ao invés de `Gabinete Militar da Presidência da República`. Já no caso da Universidade Federal do Rio de Janeiro, anotar separadamente significaria associar a ideia de instituição à `Universidade Federal`, remetendo `Rio de Janeiro` à noção de GPE. Por este motivo, situações do gênero devem ser anotadas como uma única entidade nomeada, no caso, como uma instituição (`Universidade Federal do Rio de Janeiro`). Além de ignorar a estrutura interna da entidade nomeada, sabe-se que anotações longas deste tipo podem dificultar o aprendizado da máquina. A própria documentação do WKS admite [[https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-user-guide][WKS]]:
 
 1. Some decisions regarding annotation guidelines are arbitrary, like whether car trim lines should be considered part of model names, such as Camry or Camry LX. Which of the policies is chosen is far less important than that the project team agrees on one or the other and annotates in accordance with that policy consistently.
 
 2. Avoid overlapping mentions, which are two different entity type labels that are applied to a single phrase in a document. For example, given the sentence, She donated her father's journals to the JFK Library., you would overlap mentions if you annotate JFK=PERSON and JFK Library=LOCATION for the single phrase JFK Library. The use of the term is more about the library than the person in this sentence, so only the latter annotation should be applied.
 
-Existem pesquisas sobre isso, https://www.aclweb.org/anthology/N18-1079/, talvez em algum momento seja interessante investigar isso. 
+Existem pesquisas a respeito, https://www.aclweb.org/anthology/N18-1079/. A solução provisória de tratar todo o span como instituição talvez deva ser revista futuramente.  
+
+Por fim, segue indefinido se convém anotar como instituição grupos de indivíduos (formalizados ou não) que detenham um nome cristalizado (grupos guerrilheiros, etc).   
+
 
 ** Data
 
