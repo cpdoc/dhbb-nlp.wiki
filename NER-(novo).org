@@ -5,15 +5,23 @@
 
 Este guia documenta o esquema de anotação de entidades nomeadas aplicado ao corpus do DHBB 1.0.0. As principais inspirações o projeto de anotação do DHBB são o projeto [[https://catalog.ldc.upenn.edu/LDC2013T19][OntoNotes]] e o [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM.  
 
-No sistema de tipos atual, anotamos poucas entidades, priorizando as entidades que, se anotadas, poderão facilitar ou ajudar a corrigir as análises sintáticas. Uma grande fonte de inspiração para o projeto de anotação do DHBB é o projeto [[https://catalog.ldc.upenn.edu/LDC2013T19][OntoNotes]].
+2. Menções e entidades nomeadas
 
-O [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM também contém boas referências sobre os tipos que definimos abaixo.
+Denomina-se `menção` uma ou mais palavras relativas a determinada informação, assunto ou coisa de interesse. Por extensão, 
+entende-se por `entidade nomeada` a(s) palavra(s) ou expressão segundo a qual(is) uma menção se refere.
+
+O sistema atual de entidades nomeadas adotado pelo projeto de anotação do DHBB pauta-se pelo critério da parcimônia. Isto é, prioriza-se anotar poucos tipos de entidades no propósito de facilitar ou ajudar a correção de análises sintáticas. 
+
+
+2. Lista de tipos de entidades nomeadas
+
+A seguir, encontram-se detalhados todos os tipos de entidades nomeadas empregados atualmente no projeto de anotação do DHBB. 
 
 ** GPE
 
-A sigla é de `geopolitical entity`. Nomes de paises, estados, cidades ou qualquer outro local identificado por um nome, tipicamente coisas que aparecem em mapas. Não entram aqui nomes de lugares geográficos (montanhas, regiões, lagos, mares etc), talvez um tipo específico possa ser definido. 
+Trata-se da sigla para `geopolitical entity`, usada para classificar todos os tipos de divisões geopolíticas identificadas por nomes próprios, como continentes (ex: `Ásia`), países (ex: `Chile`), estados (ex: `Bahia`), regiões (ex: `Norte`), municípios (`Chapecó`), distritos (ex: `Rio do Ouro` [para Magé]) e bairros (ex: `Flamengo`). Palavras genéricas que remetem à ideia de GPE, como `país` ou `município`, não devem ser anotadas como GPE, /strictu sensu/ reservada por este guia de anotação para divisões geopolíticas identificadas por nomes próprios. Da mesma forma, não devem ser anotados como GPE nomes próprios de lugares geográficos como montanhas, lagos e mares. Havendo necessidade, um tipo específico poderá ser definido para identifica-las no projeto de anotação. 
 
-Dois tipos de lugares constumam aparecer no DHBB: o GEOPOLÍTICO, ou seja, espaços delimitados política e/ou administrativamente (Distrito Federal, Rio de Janeiro, Nordeste), documentado acima; O CONSTRUÍDO, como instalações e construções (Embaixada do Brasil, Palácio de Ondina, Palácio Guanabara, Porto de Alcântara) ainda não temos tipo para este.
+Importante: não foi definido por este guia um tipo específico de entidade nomeada para o caso de lugares que conciliam em seus nomes a noção espacial com instalações e construções (ex: `Embaixada do Brasil`, `Palácio de Ondina`, `Palácio Guanabara`, `Porto de Alcântara`, `Palácio do Catete`). 
 
 ** Pessoa
 
@@ -49,16 +57,16 @@ Este ultimo caso levanta outro problema: incluir ou não as preposições? `no d
 
 Nomes de leis, projetos de leis, acordos, decretos, tratados, decisões ou casos judiciais. Em suma, qualquer documento com valor legal. Indiscutivelmente o nome `lei` não parece ser adequado para o tipo, isto pode ser revisado.
 
-Um possivel melhor nome seria `formulação política: planos, programas, projetos, reformas e alianças (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica), além de leis, decretos, códigos e constituições.
+Um possível melhor nome seria `formulação política: planos, programas, projetos, reformas e alianças (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica), além de leis, decretos, códigos e constituições.
 
 ** Periodo
 
-Nomes de períodos históricos. Por exemplo, `Segunda Guerra Mundial`. A idéia deste tipo foi capturar expressões temporais que recebem nomes próprios e geralmente são grafadas em maiusculas. 
+Nomes de períodos históricos. Por exemplo, `Segunda Guerra Mundial`. A idéia deste tipo foi capturar expressões temporais que recebem nomes próprios e geralmente são grafadas em maiúsculas. 
 
 Podemos usar o nome `evento` talvez. Uma ocorrência pública marcante e nomeada (guerra, manifestação, desfile, deposição, revolta, golpe, passeata, atentado, reunião). 
 
 ** Documento
 
-Este tipo para gerar bastante confusão com `lei`. Existe para qualquer outro documento que não tenha um valor legal mas seja relevante de anotação. Em algum momento usamos para anotação de títulos de trabalhos como livros, artigos etc. Suspeito que isto pode gerar grande confusão para o sistema, mas por outro lado, parece bastate relevante para IE dos dados do DHBB. Em especial, muitos verbetes terminam com a bibliografia do verbetado.
+Este tipo para gerar bastante confusão com `lei`. Existe para qualquer outro documento que não tenha um valor legal mas seja relevante de anotação. Em algum momento usamos para anotação de títulos de trabalhos como livros, artigos etc. Suspeito que isto pode gerar grande confusão para o sistema, mas por outro lado, parece bastante relevante para IE dos dados do DHBB. Em especial, muitos verbetes terminam com a bibliografia do verbetado.
 
 Podemos ainda futuramente distinguir documentos em dois tipos básicos: os de produção privada (obras produzidas pelos biografados, cartas, anotações e diários); e os de imprensa, para jornais e revistas. Mas se formos assim definir, deve ficar claro que uma revista é uma instituição e também um veículo de informação. Documentos seriam artigos neste veículo.
