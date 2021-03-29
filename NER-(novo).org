@@ -43,7 +43,12 @@ Por fim, segue indefinido se convém anotar como instituição grupos de indiví
 
 ** Data
 
-Expressões temporais em geral. Aqui entram data, expressões que remetam a um determinada data em qualquer granularidade ou expressões que remetam a duração, um intervalo de tempo. A decisão mais difícil é quando incluir ou não preposições como parte da anotação. O risco aqui é o nome ‘data’ dado ao tipo ser muito restrito. Um nome melhor seria `expressão de tempo` ou `expressão temporal`, é isso que queremos anotar com este tipo. Pode ser que no futuro seja importante refinar este tipo e reconhecer subtipos, mas o objetivo inicial é capturar todas as expressões que remetem a um momento ou intervalo entre momentos, considerando as diferentes níveis: século, ano, mês, dia ou mesmo hora etc.
+Usada para classificar expressões temporais que remetam à ideia de duração ou especifiquem datas e horas sob qualquer granularidade. Para facilitar as anotações, seguimos algumas regras básicas do manual do KLUE:
+1. Uma expressão temporal deve conter pelo menos uma palavra de unidade de tempo. Por exemplo, "a última vez" não é considerada uma expressão temporal.
+2. Palavras como "ao redor", "sobre", "quase" devem ser incluídas. Por exemplo, "[por volta das 19h de ontem]", "quase 2 horas".
+6
+• Palavras comparativas como "mais que" também devem ser incluídas. Por exemplo, "[mais de 4 dias]", "[não menos de 3 horas]".
+. A decisão mais difícil é quando incluir ou não preposições como parte da anotação. O risco aqui é o nome ‘data’ dado ao tipo ser muito restrito. Um nome melhor seria `expressão de tempo` ou `expressão temporal`, é isso que queremos anotar com este tipo. Pode ser que no futuro seja importante refinar este tipo e reconhecer subtipos, mas o objetivo inicial é capturar todas as expressões que remetem a um momento ou intervalo entre momentos, considerando as diferentes níveis: século, ano, mês, dia ou mesmo hora etc.
 
 As únicas coisas que ficam fora deste tipo são períodos que recebem nomes como `Segunda Guerra Mundial`, veja abaixo *Período*. Incluir nomes no mesmo tipo iria confundir muito o sistema.
 
