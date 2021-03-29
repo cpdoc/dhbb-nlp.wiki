@@ -3,6 +3,8 @@
 
 1. Introdução
 
+Este guia documenta o esquema de anotação de entidades nomeadas aplicado ao corpus do DHBB 1.0.0. As principais inspirações o projeto de anotação do DHBB são o projeto [[https://catalog.ldc.upenn.edu/LDC2013T19][OntoNotes]] e o [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM.  
+
 No sistema de tipos atual, anotamos poucas entidades, priorizando as entidades que, se anotadas, poderão facilitar ou ajudar a corrigir as análises sintáticas. Uma grande fonte de inspiração para o projeto de anotação do DHBB é o projeto [[https://catalog.ldc.upenn.edu/LDC2013T19][OntoNotes]].
 
 O [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM também contém boas referências sobre os tipos que definimos abaixo.
