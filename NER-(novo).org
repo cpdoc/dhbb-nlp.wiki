@@ -1,11 +1,11 @@
 
 [[https://us-south.knowledge-studio.watson.cloud.ibm.com/knowledge-studio/tools/app/rzhz11/tn7z9g4i0uq17s4e/ui/#/][IBM Watson Knowledge Studio Instance]]
 
-1. Introdução
+*1. Introdução*
 
 Este guia documenta o esquema de anotação de entidades nomeadas aplicado ao corpus do DHBB 1.0.0. As principais inspirações o projeto de anotação do DHBB são o projeto [[https://catalog.ldc.upenn.edu/LDC2013T19][OntoNotes]] e o [[https://dominoweb.draco.res.ibm.com/FB16D9292E24319F852577A60047FBB8.html][KLUE Annotation Guidelines - Version 2.0]] da IBM.  
 
-2. Menções e entidades nomeadas
+*2. Menções e entidades nomeadas*
 
 Denomina-se `menção` uma ou mais palavras relativas a determinada informação, assunto ou coisa de interesse. Por extensão, 
 entende-se por `entidade nomeada` a(s) palavra(s) ou expressão segundo a qual(is) uma menção se refere.
@@ -13,7 +13,7 @@ entende-se por `entidade nomeada` a(s) palavra(s) ou expressão segundo a qual(i
 O sistema atual de entidades nomeadas adotado pelo projeto de anotação do DHBB pauta-se pelo critério da parcimônia. Isto é, prioriza-se anotar poucos tipos de entidades no propósito de facilitar ou ajudar a correção de análises sintáticas. 
 
 
-2. Lista de tipos de entidades nomeadas
+*2. Lista de tipos de entidades nomeadas*
 
 A seguir, encontram-se detalhados todos os tipos de entidades nomeadas empregados atualmente no projeto de anotação do DHBB. 
 
