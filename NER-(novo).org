@@ -27,6 +27,8 @@ Importante: não foi definido por este guia um tipo específico de entidade nome
 
 Usada para classificar o nome próprio do indivíduo referenciado pela menção. Títulos nobiliárquicos que precedem o nome próprio não devem ser anotados (ex: anote `Eusébio Scheid` ao invés de `Dom Eusébio Scheid`). 
 
+Os nomes próprios podem cumprir papel (role) do tipo "Institution" em uma menção. Por exemplo: "Por essa época, comandou os rebocadores 'Laurindo Pitta' e 'Aníbal de Mendonça'".
+
 ** Institution
 
 Usada para classificar nomes de instituições civis e militares e órgãos em geral, tanto do setor público quanto do setor privado ou, ainda, do terceiro setor, como organizações político-administrativas em suas diferentes instâncias de poder, empresas e entidades comerciais ou filantrópicas, dentre outras. Nomes próprios de jornais e revistas também devem ser classificados como instituição (ex: `Careta`, `Gazeta de Noticias`, `O Globo`). Note que mesmo aquelas ocorrências de instituições cujos nomes foram grafados em letras minúsculas (ex: `assembleia nacional constituinte`) devem ser anotadas.
@@ -74,7 +76,7 @@ Já se considerou alterar o nome desta entidade para `evento`, no sentido de tra
 
 ** Event
 
-Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: "nasceu"; "faleceu"; "foi eleito"; "fundado"; "eleições de 1994"; "coligação"; "Congresso Pan-Americano", etc.)
+Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: "nasceu"; "faleceu"; "foi eleito"; "fundado"; "eleições de 1994"; "Congresso Pan-Americano", etc.)
 
 ** Position
 Usada para classificar cargos profissionais (ex: `deputado`, `tenente`). Não fazemos distinção entre cargos e funções, anotando ambas como Position.
