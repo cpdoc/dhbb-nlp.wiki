@@ -74,10 +74,10 @@ Já se considerou alterar o nome desta entidade para `evento`, no sentido de tra
 
 ** Event
 
-Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: "nasceu"; "faleceu"; "foi eleito"; "fundado"; "eleições de 1994"; "Congresso Pan-Americano", etc.)
+Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: "nasceu"; "faleceu"; "foi eleito"; "fundado"; "eleições de 1994"; "coligação"; "Congresso Pan-Americano", etc.)
 
 ** Position
-Usada para classificar cargos profissionais (ex: `deputado`, `tenente`).
+Usada para classificar cargos profissionais (ex: `deputado`, `tenente`). Não fazemos distinção entre cargos e funções, anotando ambas como Position.
 
 ** Publication
 
