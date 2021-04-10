@@ -23,7 +23,7 @@ Não anotamos, aliás, menções genéricas.
 
 Trata-se da sigla para `geopolitical entity`, usada para classificar todos os tipos de divisões geopolíticas identificadas por nomes próprios, como continentes (ex: `Ásia`), países (ex: `Chile`), estados (ex: `Bahia`), regiões (ex: `Norte`), municípios (`Chapecó`), distritos (ex: `Rio do Ouro` [para Magé]) e bairros (ex: `Flamengo`). Palavras genéricas que remetem à ideia de GPE, como `país` ou `município`, não devem ser anotadas como GPE, /strictu sensu/ reservada por este guia de anotação para divisões geopolíticas identificadas por nomes próprios. Da mesma forma, não devem ser anotados como GPE nomes próprios de lugares geográficos como montanhas, lagos e mares. Havendo necessidade, um tipo específico poderá ser definido para identifica-las no projeto de anotação. 
 
-Não anotamos menções genéricas (ex: "país").
+Não anotamos menções genéricas (ex: `país`).
 
 Importante: não foi definido por este guia um tipo específico de entidade nomeada para o caso de lugares que conciliam em seus nomes a noção espacial com instalações e construções (ex: `Embaixada do Brasil`, `Palácio de Ondina`, `Palácio Guanabara`, `Porto de Alcântara`, `Palácio do Catete`). 
 
@@ -39,7 +39,7 @@ Os nomes próprios podem cumprir papel (role) do tipo "Institution" em uma menç
 
 Usada para classificar nomes de instituições civis e militares e órgãos em geral, tanto do setor público quanto do setor privado ou, ainda, do terceiro setor, como organizações político-administrativas em suas diferentes instâncias de poder, empresas e entidades comerciais ou filantrópicas, dentre outras. Nomes próprios de jornais e revistas também devem ser classificados como instituição (ex: `Careta`, `Gazeta de Noticias`, `O Globo`). Note que mesmo aquelas ocorrências de instituições cujos nomes foram grafados em letras minúsculas (ex: `assembleia nacional constituinte`) devem ser anotadas.
 
-Não anotamos menções genéricas.
+Não anotamos menções genéricas (ex: `partido de oposição`).
 
 Quando o nome da instituição contém uma estrutura interna que especifica um órgão interno da instituição principal (como em `[Gabinete Militar] da [Presidência da República]`) ou uma atribuição geopolítica (ex: `[Universidade Federal] do [Rio de Janeiro]`), deve-se classificar levando em conta o sentido semântico. No primeiro caso, tanto `Gabinete Militar` quanto `Presidência da República` fazem sentido separadamente ao dar uma ideia de instituição (o `Gabinete` é um órgão interno da `Presidência` e ambos podem ser reconhecidos como uma instituição - juntos apenas qualificam melhor a parte da instituição destacada na menção). Daí se dever anotar separadamente: `[Gabinete Militar] da [Presidência da República]`, ao invés de `Gabinete Militar da Presidência da República`. Já no caso da Universidade Federal do Rio de Janeiro, anotar separadamente significaria associar a ideia de instituição à `Universidade Federal`, remetendo `Rio de Janeiro` à noção de GPE. Por este motivo, situações do gênero devem ser anotadas como uma única entidade nomeada, no caso, como uma instituição (`Universidade Federal do Rio de Janeiro`). Além de ignorar a estrutura interna da entidade nomeada, sabe-se que anotações longas deste tipo podem dificultar o aprendizado da máquina. A própria documentação do [[https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-user-guide][WKS]] admite:
 
