@@ -72,7 +72,7 @@ Pode ser que no futuro seja importante refinar este tipo e reconhecer subtipos, 
 
 ** JPI
 
-Trata-se da sigla para `Juridical Political Instrument`, usada para classificar qualquer documento com valor legal, como nomes de leis e projetos de lei, acordos, decretos, tratados, decisões ou casos judiciais. Futuramente poderemos revisar o nome desta entidade para o termo mais genérico de `norma jurídica`, remetendo especificamente à ideia de leis, decretos, códigos e constituições, além de criar um outro tipo de entidade denominado de `formulação política`, destinado à imagem de planos, programas, projetos, reformas e alianças políticas (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica).
+Trata-se da sigla para `Juridical Political Instrument`, usada para classificar qualquer instrumento de cunho político-jurídico, como nomes de leis e projetos de lei, acordos, decretos, tratados, decisões ou casos judiciais. Futuramente poderemos revisar o nome desta entidade para o termo mais genérico de `norma jurídica`, remetendo especificamente à ideia de leis, decretos, códigos e constituições, além de criar um outro tipo de entidade denominado de `formulação política`, destinado à imagem de planos, programas, projetos, reformas e alianças políticas (Projeto de Irrigação Formoso, Aliança para o Progresso, Plano Collor, Programa de Estabilização Monetária, Reformas de Base] quanto acordos, tratados e cooperações (Acordo Nuclear Brasil-Alemanha, Acordo Comercial Brasil-Estados Unidos, Acordo MEC-USAID, Tratado de Cooperação Amazônica).
 
 Não anotamos menções genéricas.
 
@@ -86,7 +86,7 @@ Já se considerou alterar o nome desta entidade para `evento`, no sentido de tra
 
 ** Event
 
-Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: `nasceu`, `faleceu`, `foi eleito`, `tomar assento`, `assumir a cadeira`, `foi promovido`, `fundado`, `eleições de 1994`, `Congresso Pan-Americano`, etc.)
+Usada para classificar eventos-chave em geral, destacados na narrativa dos verbetes (ex: `Congresso Pan-Americano`, `Convenção Partidária`, etc.)
 
 ** Position
 Usada para classificar cargos profissionais (ex: `deputado`, `tenente`). Não fazemos distinção entre cargos e funções, anotando ambos como Position.
